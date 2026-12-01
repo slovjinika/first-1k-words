@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Word Trainer UA / EN</title>
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --success: #16a34a;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    padding: 12px;
+    display: flex;
+    justify-content: center;
+  }
+  .app {
+    width: 100%;
+    max-width: 600px;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+  }
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .btn-sm {
+    padding: 8px 12px;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .btn-sm:active { background: #f1f5f9; }
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-size: 14px;
+    background: #fff;
+    color: var(--text);
+  }
+  .toggles {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    background: #f8fafc;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .toggles label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+  }
+  .toggles input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--primary);
+  }
+  .stats-bar {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 14px;
+  }
+  .upload-box {
+    text-align: center;
+    padding: 28px 16px;
+    border: 2px dashed #cbd5e1;
+    border-radius: 12px;
+    margin: 12px 0;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .btn-primary:active { background: var(--primary-hover); }
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .repeat-badge {
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--primary);
+    background: #dbeafe;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .word-text {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 6px 0 12px 0;
+    word-break: break-word;
+  }
+  .audio-controls {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .examples-box {
+    margin-top: 14px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .examples-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .example-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    transition: background 0.2s;
+  }
+  .example-item.speaking {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+  .btn-ex-speak {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 2px 7px;
+    cursor: pointer;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 460px) {
+    .options-grid { grid-template-columns: 1fr; }
+  }
+  .opt-btn {
+    padding: 12px 10px;
+    font-size: 15px;
+    text-align: left;
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--text);
+    line-height: 1.3;
+    transition: all 0.15s;
+  }
+  .opt-btn:active { transform: scale(0.99); }
+  .opt-btn.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: #14532d;
+    font-weight: 600;
+  }
+  .opt-btn.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: #7f1d1d;
+    opacity: 0.75;
+  }
+  .manual-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .manual-row input {
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+  }
+  .btn-next {
+    width: 100%;
+    padding: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    background: var(--success);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .status-line {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px;
+    text-align: center;
+    min-height: 16px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="top-bar">
+    <strong id="appTitle">Тренажер слів</strong>
+    <div style="display:flex; gap:6px;">
+      <button class="btn-sm" id="btnTestAudio">🔊 Тест звуку</button>
+      <button class="btn-sm" id="btnUiLang">EN</button>
+      <button class="btn-sm" id="btnChangeFile" title="Завантажити інший JSON">📂 JSON</button>
+    </div>
+  </div>
+
+  <div class="settings-grid">
+    <select id="selDirection">
+      <option value="to_en">Переклад ➔ EN</option>
+      <option value="from_en">EN ➔ Переклад</option>
+    </select>
+    <select id="selTargetLang">
+      <option value="ua">Мова: Українська (UA)</option>
+      <option value="ru">Мова: Русский (RU)</option>
+    </select>
+    <select id="selTtsEngine">
+      <option value="auto">TTS: Авто (Онлайн + Android)</option>
+      <option value="se">TTS: StreamElements (US)</option>
+      <option value="google_us">TTS: Google (US)</option>
+      <option value="google_uk">TTS: Google (UK)</option>
+      <option value="youdao">TTS: Youdao (US)</option>
+      <option value="system">TTS: Системна Android</option>
+    </select>
+    <select id="selRate">
+      <option value="1">Швидкість: 1.0x</option>
+      <option value="0.85">Швидкість: 0.85x</option>
+      <option value="0.65">Швидкість: 0.65x</option>
+    </select>
+  </div>
+
+  <div class="toggles">
+    <label>
+      <input type="checkbox" id="chkAutoSpeakWord" checked>
+      <span id="lblAutoWord">Автоозвучка слова</span>
+    </label>
+    <label>
+      <input type="checkbox" id="chkAutoSpeakExamples">
+      <span id="lblAutoExamples">Автоозвучка всіх прикладів після правильної відповіді</span>
+    </label>
+  </div>
+
+  <div id="uploadSection" class="upload-box">
+    <p id="uploadHint" style="margin-top:0; color:var(--muted);">Оберіть файл словника (.json) з пам'яті пристрою</p>
+    <input type="file" id="fileInput" class="hidden">
+    <button class="btn-primary" id="btnPickFile">📂 Обрати JSON файл</button>
+    <div id="uploadError" style="color:var(--danger); font-size:13px; margin-top:10px;"></div>
+  </div>
+
+  <div id="gameSection" class="hidden">
+    <div class="stats-bar">
+      <span id="statLearned">Вивчено (10/10): 0 / 0</span>
+      <span id="statScore">Вірно: 0 | Помилок: 0</span>
+      <span id="btnResetProgress" style="text-decoration:underline; cursor:pointer;">Скинути</span>
+    </div>
+
+    <div class="card">
+      <div class="repeat-badge" id="repeatBadge">Повторень: 0 / 10</div>
+      <div class="word-text" id="questionWord">---</div>
+      <div class="audio-controls">
+        <button class="btn-sm" id="btnSpeakWord">🔊 Озвучити слово</button>
+        <button class="btn-sm" id="btnSpeakSlow">🐢 Повільно</button>
+      </div>
+
+      <div class="examples-box" id="examplesBox">
+        <div class="examples-header">
+          <span id="lblExamples">Приклади:</span>
+          <button class="btn-sm" id="btnSpeakAllEx" style="padding:4px 8px; font-size:12px;">🔊 Озвучити всі</button>
+        </div>
+        <div id="examplesList"></div>
+      </div>
+    </div>
+
+    <div class="options-grid" id="optionsGrid"></div>
+
+    <div class="manual-row">
+      <input type="text" id="manualInput" placeholder="Або введіть відповідь..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+      <button class="btn-primary" id="btnCheckManual" style="padding:10px 16px;">OK</button>
+    </div>
+
+    <button class="btn-next hidden" id="btnNextWord">Наступне слово ➔</button>
+  </div>
+
+  <div class="status-line" id="statusLine"></div>
+</div>
+
+<script>
+(function() {
+  var REQUIRED_REPEATS = 10;
+  var words = [];
+  var progress = {}; // { "word_en": count }
+  var currentWord = null;
+  var lastWordEn = null;
+  var roundSolved = false;
+  var correctTotal = 0;
+  var wrongTotal = 0;
+  var uiLang = 'uk';
+  var audioPlayer = new Audio();
+  var speechToken = 0;
+
+  var i18n = {
+    uk: {
+      title: 'Тренажер слів',
+      testAudio: '🔊 Тест звуку',
+      dirToEn: 'Переклад ➔ EN',
+      dirFromEn: 'EN ➔ Переклад',
+      autoWord: 'Автоозвучка слова',
+      autoExamples: 'Автоозвучка всіх прикладів після правильної відповіді',
+      uploadHint: "Оберіть файл словника (.json) з пам'яті пристрою",
+      pickFile: '📂 Обрати JSON файл',
+      learned: 'Вивчено (10/10)',
+      score: 'Вірно: {c} | Помилок: {w}',
+      reset: 'Скинути',
+      repeats: 'Повторень: {n} / 10',
+      speakWord: '🔊 Озвучити слово',
+      speakSlow: '🐢 Повільно',
+      examples: 'Приклади:',
+      speakAll: '🔊 Озвучити всі',
+      placeholder: 'Або введіть відповідь...',
+      nextWord: 'Наступне слово ➔',
+      allDone: 'Вітаємо! Усі слова вивчено (10/10)!',
+      resetConfirm: 'Скинути весь прогрес повторень?'
+    },
+    en: {
+      title: 'Word Trainer',
+      testAudio: '🔊 Test Audio',
+      dirToEn: 'Translation ➔ EN',
+      dirFromEn: 'EN ➔ Translation',
+      autoWord: 'Auto-pronounce word',
+      autoExamples: 'Auto-pronounce all examples after correct answer',
+      uploadHint: 'Select dictionary file (.json) from your device',
+      pickFile: '📂 Choose JSON file',
+      learned: 'Mastered (10/10)',
+      score: 'Correct: {c} | Wrong: {w}',
+      reset: 'Reset',
+      repeats: 'Repeats: {n} / 10',
+      speakWord: '🔊 Pronounce',
+      speakSlow: '🐢 Slow',
+      examples: 'Examples:',
+      speakAll: '🔊 Play all',
+      placeholder: 'Or type your answer...',
+      nextWord: 'Next word ➔',
+      allDone: 'Congratulations! All words mastered (10/10)!',
+      resetConfirm: 'Reset all repetition progress?'
+    }
+  };
+
+  function $(id) { return document.getElementById(id); }
+
+  function setStatus(msg) {
+    $('statusLine').textContent = msg || '';
+  }
+
+  function applyUiLanguage() {
+    var t = i18n[uiLang];
+    $('appTitle').textContent = t.title;
+    $('btnTestAudio').textContent = t.testAudio;
+    $('btnUiLang').textContent = uiLang === 'uk' ? 'EN' : 'UA';
+    $('selDirection').options[0].text = t.dirToEn;
+    $('selDirection').options[1].text = t.dirFromEn;
+    $('lblAutoWord').textContent = t.autoWord;
+    $('lblAutoExamples').textContent = t.autoExamples;
+    $('uploadHint').textContent = t.uploadHint;
+    $('btnPickFile').textContent = t.pickFile;
+    $('btnResetProgress').textContent = t.reset;
+    $('btnSpeakWord').textContent = t.speakWord;
+    $('btnSpeakSlow').textContent = t.speakSlow;
+    $('lblExamples').textContent = t.examples;
+    $('btnSpeakAllEx').textContent = t.speakAll;
+    $('manualInput').placeholder = t.placeholder;
+    $('btnNextWord').textContent = t.nextWord;
+    updateStats();
+    if (currentWord) {
+      var cnt = progress[currentWord.en] || 0;
+      $('repeatBadge').textContent = t.repeats.replace('{n}', cnt);
+    }
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem('wt_progress_v13', JSON.stringify(progress));
+      localStorage.setItem('wt_settings_v13', JSON.stringify({
+        dir: $('selDirection').value,
+        target: $('selTargetLang').value,
+        tts: $('selTtsEngine').value,
+        rate: $('selRate').value,
+        autoWord: $('chkAutoSpeakWord').checked,
+        autoEx: $('chkAutoSpeakExamples').checked,
+        uiLang: uiLang
+      }));
+    } catch (e) {}
+  }
+
+  function loadSettings() {
+    try {
+      var p = localStorage.getItem('wt_progress_v13');
+      if (p) progress = JSON.parse(p) || {};
+      var s = localStorage.getItem('wt_settings_v13');
+      if (s) {
+        var cfg = JSON.parse(s);
+        if (cfg.dir) $('selDirection').value = cfg.dir;
+        if (cfg.target) $('selTargetLang').value = cfg.target;
+        if (cfg.tts) $('selTtsEngine').value = cfg.tts;
+        if (cfg.rate) $('selRate').value = cfg.rate;
+        if (typeof cfg.autoWord === 'boolean') $('chkAutoSpeakWord').checked = cfg.autoWord;
+        if (typeof cfg.autoEx === 'boolean') $('chkAutoSpeakExamples').checked = cfg.autoEx;
+        if (cfg.uiLang) uiLang = cfg.uiLang;
+      }
+    } catch (e) {}
+  }
+
+  function parseJsonData(rawText) {
+    var clean = rawText.replace(/^\uFEFF/, '').trim();
+    var data = JSON.parse(clean);
+    if (!Array.isArray(data)) throw new Error('JSON must be an array');
+    var valid = [];
+    for (var i = 0; i < data.length; i++) {
+      var item = data[i];
+      if (item && typeof item.en === 'string' && item.en.trim() !== '') {
+        valid.push({
+          en: item.en.trim(),
+          ua: (item.ua || '').trim(),
+          ru: (item.ru || '').trim(),
+          example: (item.example || '').trim()
+        });
+      }
+    }
+    if (valid.length === 0) throw new Error('No valid words with "en" key found');
+    return valid;
+  }
+
+  function startWithWords(list) {
+    words = list;
+    $('uploadSection').classList.add('hidden');
+    $('gameSection').classList.remove('hidden');
+    updateStats();
+    nextRound();
+  }
+
+  function updateStats() {
+    var t = i18n[uiLang];
+    var targetLang = $('selTargetLang').value;
+    var activePool = words.filter(function(w) { return w[targetLang]; });
+    var mastered = 0;
+    for (var i = 0; i < activePool.length; i++) {
+      if ((progress[activePool[i].en] || 0) >= REQUIRED_REPEATS) mastered++;
+    }
+    $('statLearned').textContent = t.learned + ': ' + mastered + ' / ' + activePool.length;
+    $('statScore').textContent = t.score.replace('{c}', correctTotal).replace('{w}', wrongTotal);
+  }
+
+  function splitExamples(exampleStr) {
+    if (!exampleStr) return [];
+    return exampleStr.split('/').map(function(s) { return s.trim(); }).filter(Boolean);
+  }
+
+  function maskWordInSentence(sentence, wordEn) {
+    if (!wordEn) return sentence;
+    var escaped = wordEn.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var regex = new RegExp('\\b' + escaped + '\\b', 'gi');
+    return sentence.replace(regex, function(match) {
+      return '_'.repeat(Math.max(4, match.length));
+    });
+  }
+
+  function renderExamples(reveal) {
+    var box = $('examplesBox');
+    var listEl = $('examplesList');
+    listEl.innerHTML = '';
+    if (!currentWord || !currentWord.example) {
+      box.classList.add('hidden');
+      return;
+    }
+    box.classList.remove('hidden');
+    var sentences = splitExamples(currentWord.example);
+    var dir = $('selDirection').value;
+    var shouldMask = (dir === 'to_en' && !reveal);
+
+    sentences.forEach(function(sent, idx) {
+      var row = document.createElement('div');
+      row.className = 'example-item';
+      row.id = 'ex_row_' + idx;
+
+      var btn = document.createElement('button');
+      btn.className = 'btn-ex-speak';
+      btn.textContent = '🔊';
+      btn.onclick = function() {
+        stopSpeech();
+        highlightExample(idx);
+        speakSingleText(sent, parseFloat($('selRate').value), function() {
+          highlightExample(-1);
+        });
+      };
+
+      var span = document.createElement('span');
+      span.textContent = shouldMask ? maskWordInSentence(sent, currentWord.en) : sent;
+
+      row.appendChild(btn);
+      row.appendChild(span);
+      listEl.appendChild(row);
+    });
+  }
+
+  function highlightExample(idx) {
+    var items = document.querySelectorAll('.example-item');
+    for (var i = 0; i < items.length; i++) {
+      if (i === idx) items[i].classList.add('speaking');
+      else items[i].classList.remove('speaking');
+    }
+  }
+
+  function stopSpeech() {
+    speechToken++;
+    try { audioPlayer.pause(); } catch (e) {}
+    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
+    highlightExample(-1);
+  }
+
+  function buildTtsUrls(text, engine) {
+    var enc = encodeURIComponent(text);
+    var map = {
+      se: 'https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=' + enc,
+      google_us: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-US&q=' + enc,
+      google_uk: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-GB&q=' + enc,
+      youdao: 'https://dict.youdao.com/dictvoice?audio=' + enc + '&type=2'
+    };
+    if (engine === 'auto') {
+      return [map.se, map.google_us, map.google_uk, map.youdao];
+    }
+    return map[engine] ? [map[engine]] : [];
+  }
+
+  function speakViaSystem(text, rate, onDone) {
+    if (!window.speechSynthesis) {
+      setStatus('System TTS unavailable');
+      if (onDone) onDone();
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.rate = rate || 1.0;
+      u.volume = 1.0;
+      var finished = false;
+      var finish = function() {
+        if (finished) return;
+        finished = true;
+        if (onDone) onDone();
+      };
+      u.onend = finish;
+      u.onerror = finish;
+      window.speechSynthesis.speak(u);
+      // Fallback timeout in case Android onend doesn't fire
+      var estMs = Math.max(1500, text.length * 95 / (rate || 1));
+      setTimeout(finish, estMs + 800);
+    } catch (e) {
+      if (onDone) onDone();
+    }
+  }
+
+  function speakSingleText(text, rate, onDone) {
+    var token = speechToken;
+    var engine = $('selTtsEngine').value;
+    if (engine === 'system') {
+      speakViaSystem(text, rate, onDone);
+      return;
+    }
+    var urls = buildTtsUrls(text, engine);
+    var idx = 0;
+
+    function tryNext() {
+      if (token !== speechToken) return;
+      if (idx >= urls.length) {
+        if (engine === 'auto') {
+          speakViaSystem(text, rate, onDone);
+        } else {
+          setStatus('Audio error (' + engine + ')');
+          if (onDone) onDone();
+        }
+        return;
+      }
+      var url = urls[idx++];
+      audioPlayer.src = url;
+      audioPlayer.playbackRate = rate || 1.0;
+      audioPlayer.onended = function() {
+        if (token === speechToken && onDone) onDone();
+      };
+      audioPlayer.onerror = function() {
+        tryNext();
+      };
+      var p = audioPlayer.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function() {
+          tryNext();
+        });
+      }
+    }
+    tryNext();
+  }
+
+  function speakAllExamples(onComplete) {
+    if (!currentWord || !currentWord.example) {
+      if (onComplete) onComplete();
+      return;
+    }
+    stopSpeech();
+    var token = speechToken;
+    var sentences = splitExamples(currentWord.example);
+    var rate = parseFloat($('selRate').value);
+    var i = 0;
+
+    function nextSent() {
+      if (token !== speechToken) return;
+      if (i >= sentences.length) {
+        highlightExample(-1);
+        if (onComplete) onComplete();
+        return;
+      }
+      highlightExample(i);
+      var s = sentences[i++];
+      speakSingleText(s, rate, function() {
+        if (token !== speechToken) return;
+        setTimeout(nextSent, 250);
+      });
+    }
+    nextSent();
+  }
+
+  function nextRound() {
+    stopSpeech();
+    roundSolved = false;
+    $('btnNextWord').classList.add('hidden');
+    $('manualInput').value = '';
+    $('manualInput').disabled = false;
+    $('btnCheckManual').disabled = false;
+
+    var targetLang = $('selTargetLang').value;
+    var dir = $('selDirection').value;
+    var available = words.filter(function(w) {
+      return w[targetLang] && (progress[w.en] || 0) < REQUIRED_REPEATS;
+    });
+
+    if (available.length === 0) {
+      $('questionWord').textContent = i18n[uiLang].allDone;
+      $('optionsGrid').innerHTML = '';
+      $('examplesBox').classList.add('hidden');
+      return;
+    }
+
+    var pool = available;
+    if (available.length > 1 && lastWordEn) {
+      pool = available.filter(function(w) { return w.en !== lastWordEn; });
+    }
+    currentWord = pool[Math.floor(Math.random() * pool.length)];
+    lastWordEn = currentWord.en;
+
+    var cnt = progress[currentWord.en] || 0;
+    $('repeatBadge').textContent = i18n[uiLang].repeats.replace('{n}', cnt);
+
+    $('questionWord').textContent = (dir === 'to_en') ? currentWord[targetLang] : currentWord.en;
+    renderExamples(false);
+
+    // Generate up to 8 options
+    var optionKey = (dir === 'to_en') ? 'en' : targetLang;
+    var correctVal = currentWord[optionKey];
+    var allWithKey = words.filter(function(w) { return w[optionKey] && w[optionKey] !== correctVal; });
+    var shuffled = allWithKey.slice().sort(function() { return 0.5 - Math.random(); });
+    var picked = [correctVal];
+    var seen = {};
+    seen[correctVal.toLowerCase()] = true;
+
+    for (var i = 0; i < shuffled.length && picked.length < 8; i++) {
+      var val = shuffled[i][optionKey];
+      if (!seen[val.toLowerCase()]) {
+        seen[val.toLowerCase()] = true;
+        picked.push(val);
+      }
+    }
+    picked.sort(function() { return 0.5 - Math.random(); });
+
+    var grid = $('optionsGrid');
+    grid.innerHTML = '';
+    picked.forEach(function(optText) {
+      var btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = optText;
+      btn.onclick = function() { handleAnswer(optText, btn); };
+      grid.appendChild(btn);
+    });
+
+    if ($('chkAutoSpeakWord').checked && dir === 'from_en') {
+      speakSingleText(currentWord.en, parseFloat($('selRate').value));
+    }
+  }
+
+  function handleAnswer(userText, btnEl) {
+    if (roundSolved || !currentWord) return;
+    var targetLang = $('selTargetLang').value;
+    var dir = $('selDirection').value;
+    var correctVal = (dir === 'to_en') ? currentWord.en : currentWord[targetLang];
+
+    var isRight = userText.trim().toLowerCase() === correctVal.trim().toLowerCase();
+
+    if (isRight) {
+      roundSolved = true;
+      correctTotal++;
+      var prev = progress[currentWord.en] || 0;
+      progress[currentWord.en] = prev + 1;
+      saveState();
+      updateStats();
+
+      $('repeatBadge').textContent = i18n[uiLang].repeats.replace('{n}', progress[currentWord.en]);
+
+      // Highlight correct button
+      var allBtns = document.querySelectorAll('.opt-btn');
+      for (var i = 0; i < allBtns.length; i++) {
+        if (allBtns[i].textContent.trim().toLowerCase() === correctVal.trim().toLowerCase()) {
+          allBtns[i].classList.add('correct');
+        }
+        allBtns[i].disabled = true;
+      }
+      if (btnEl) btnEl.classList.add('correct');
+
+      $('manualInput').disabled = true;
+      $('btnCheckManual').disabled = true;
+      $('btnNextWord').classList.remove('hidden');
+
+      // Reveal unmasked examples
+      renderExamples(true);
+
+      var rate = parseFloat($('selRate').value);
+      var autoWord = $('chkAutoSpeakWord').checked;
+      var autoEx = $('chkAutoSpeakExamples').checked;
+
+      if (autoWord && autoEx) {
+        speakSingleText(currentWord.en, rate, function() {
+          setTimeout(function() {
+            speakAllExamples();
+          }, 300);
+        });
+      } else if (autoWord) {
+        speakSingleText(currentWord.en, rate);
+      } else if (autoEx) {
+        speakAllExamples();
+      }
+    } else {
+      wrongTotal++;
+      updateStats();
+      if (btnEl) {
+        btnEl.classList.add('wrong');
+        btnEl.disabled = true;
+      }
+    }
+  }
+
+  // Event listeners
+  $('btnPickFile').onclick = function() { $('fileInput').click(); };
+  $('btnChangeFile').onclick = function() { $('fileInput').click(); };
+
+  $('fileInput').onchange = function(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    $('uploadError').textContent = '';
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      try {
+        var parsed = parseJsonData(ev.target.result);
+        try { localStorage.setItem('wt_dict_v13', JSON.stringify(parsed)); } catch (err) {}
+        startWithWords(parsed);
+      } catch (err) {
+        $('uploadError').textContent = 'Error: ' + err.message;
+      }
+    };
+    reader.onerror = function() {
+      $('uploadError').textContent = 'File read error';
+    };
+    reader.readAsText(file, 'UTF-8');
+  };
+
+  $('btnTestAudio').onclick = function() {
+    stopSpeech();
+    setStatus('Testing audio...');
+    speakSingleText('Hello! Audio is working properly.', parseFloat($('selRate').value), function() {
+      setStatus('Audio OK (' + $('selTtsEngine').value + ')');
+    });
+  };
+
+  $('btnUiLang').onclick = function() {
+    uiLang = (uiLang === 'uk') ? 'en' : 'uk';
+    saveState();
+    applyUiLanguage();
+  };
+
+  $('selDirection').onchange = function() { saveState(); if (words.length) nextRound(); };
+  $('selTargetLang').onchange = function() { saveState(); updateStats(); if (words.length) nextRound(); };
+  $('selTtsEngine').onchange = saveState;
+  $('selRate').onchange = saveState;
+  $('chkAutoSpeakWord').onchange = saveState;
+  $('chkAutoSpeakExamples').onchange = saveState;
+
+  $('btnSpeakWord').onclick = function() {
+    if (!currentWord) return;
+    stopSpeech();
+    speakSingleText(currentWord.en, parseFloat($('selRate').value));
+  };
+
+  $('btnSpeakSlow').onclick = function() {
+    if (!currentWord) return;
+    stopSpeech();
+    speakSingleText(currentWord.en, 0.65);
+  };
+
+  $('btnSpeakAllEx').onclick = function() {
+    speakAllExamples();
+  };
+
+  $('btnCheckManual').onclick = function() {
+    var val = $('manualInput').value;
+    if (val.trim()) handleAnswer(val, null);
+  };
+
+  $('manualInput').onkeydown = function(e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (roundSolved) {
+        nextRound();
+      } else {
+        var val = $('manualInput').value;
+        if (val.trim()) handleAnswer(val, null);
+      }
+    }
+  };
+
+  $('btnNextWord').onclick = function() {
+    nextRound();
+  };
+
+  $('btnResetProgress').onclick = function() {
+    if (confirm(i18n[uiLang].resetConfirm)) {
+      progress = {};
+      correctTotal = 0;
+      wrongTotal = 0;
+      saveState();
+      updateStats();
+      nextRound();
+    }
+  };
+
+  // Init
+  loadSettings();
+  applyUiLanguage();
+  try {
+    var cached = localStorage.getItem('wt_dict_v13');
+    if (cached) {
+      var parsedCache = JSON.parse(cached);
+      if (Array.isArray(parsedCache) && parsedCache.length > 0) {
+        startWithWords(parsedCache);
+      }
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
