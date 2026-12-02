@@ -7,6 +7,11 @@
   автоматично з'являться у списку мов. Приклади речень — через " / ".
   [ {"en":"apple","ua":"яблуко","de":"Apfel","example":"I eat an apple. / She likes apples."} ]
 
+  СЛОВНИКИ З ПАПКИ vocabulary/
+  Щоб браузер на GitHub Pages бачив список файлів у папці vocabulary/, можна додати
+  vocabulary/index.json (масив імен файлів або об'єктів { "file": "...", "name": "..." }),
+  або застосунок автоматично підтягне список файлів через GitHub API для *.github.io.
+
   ЯК ДОДАТИ МОВУ ІНТЕРФЕЙСУ / HOW TO ADD A UI LANGUAGE
   1) У скрипті знайдіть KEYS та PACKS: допишіть рядок  код: [ ...значення в порядку KEYS... ]
   2) Додайте назву мови в UI_NAMES. Відсутні рядки автоматично беруться з англійської.
@@ -314,8 +319,8 @@
       <option value="manual">Режим: Ручний</option>
     </select>
     <select id="selSource" style="grid-column: 1 / -1;">
-      <option value="folder">Dictionary: folder (vocabulary)</option>
-      <option value="saved">Dictionary: my file (saved)</option>
+      <option value="folder:vocabulary/us-ua_1000.json">Словник: папка (us-ua_1000.json)</option>
+      <option value="saved">Словник: мій файл (збережений)</option>
     </select>
     <select id="selDirection">
       <option value="to_en">Переклад ➔ EN</option>
@@ -326,12 +331,11 @@
       <option value="ru">Мова: Русский (RU)</option>
     </select>
     <select id="selTtsEngine">
-      <option value="auto">TTS: Авто (онлайн + пристрій)</option>
-      <option value="browser">TTS: Пристрій (Web Speech)</option>
+      <option value="auto">TTS: Авто (онлайн)</option>
       <option value="se">TTS: StreamElements (US)</option>
+      <option value="youdao">TTS: Youdao (US)</option>
       <option value="google_us">TTS: Google (US)</option>
       <option value="google_uk">TTS: Google (UK)</option>
-      <option value="youdao">TTS: Youdao (US)</option>
     </select>
     <select id="selRate">
       <option value="1">Швидкість: 1.0x</option>
@@ -443,11 +447,12 @@
   var activeIds = [];
   var settingsHidden = false;
   var examplesHidden = false;
-  var dictSource = null;
+  var dictSource = null;        // 'folder:<path>' | 'saved'
+  var folderDicts = [];         // [{ path: 'vocabulary/file.json', label: 'file.json' }, ...]
   var autoNextTimer = null;
   var roundCounter = 0;
   var okTimer = null;
-  var BUNDLED_PATHS = ['vocabulary/us-ua_1000.json', 'vocabulaby/us-ua_1000.json'];
+  var DEFAULT_FOLDER_FILES = ['vocabulary/us-ua_1000.json'];
   var audioFailed = false;
   var lastUsedEngine = '';
   var srs = {};
@@ -476,17 +481,6 @@
   var uiLang = 'en';
   var audioPlayer = new Audio();
   var speechToken = 0;
-  var cachedVoices = [];
-
-  if (window.speechSynthesis) {
-    var loadVoices = function() {
-      try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (e) {}
-    };
-    loadVoices();
-    if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-  }
 
   var i18n = {
     uk: {
@@ -503,7 +497,7 @@
       showExamples: 'Показувати блок прикладів',
       srs: 'Інтервальне повторення (повторювати вивчені слова)',
       autoNext: 'Автоперехід після відповіді',
-      srcFolder: 'Словник: папка (vocabulary)',
+      srcFolderItem: 'Словник: папка ({name})',
       srcSaved: 'Словник: мій файл (збережений)',
       folderMissing: 'Файл словника в папці не знайдено',
       review: '🔁 Повторення',
@@ -511,11 +505,10 @@
       importBtn: '📥 Імпорт прогресу',
       importOk: 'Прогрес імпортовано',
       importErr: 'Помилка імпорту: це не файл lrn',
-      importConfirm: 'Замінити поточний прогрес імпортованим файлом?',
+      importConfirm: 'Замінити поточний прогрес імпортированным файлом?',
       target: 'Мова: {name}',
       speed: 'Швидкість: {n}x',
-      ttsAuto: 'TTS: Авто (онлайн + пристрій)',
-      ttsBrowser: 'TTS: Пристрій (Web Speech)',
+      ttsAuto: 'TTS: Авто (онлайн)',
       modeSmart: 'Режим: Інтелектуальний',
       modeManual: 'Режим: Ручний',
       smartInfo: '🧠 Авто: коло {size} слів · повторів від {base} · точність {acc}',
@@ -549,7 +542,7 @@
       showExamples: 'Show examples block',
       srs: 'Spaced repetition (review learned words)',
       autoNext: 'Auto-advance after answer',
-      srcFolder: 'Dictionary: folder (vocabulary)',
+      srcFolderItem: 'Dictionary: folder ({name})',
       srcSaved: 'Dictionary: my file (saved)',
       folderMissing: 'Dictionary file not found in the folder',
       review: '🔁 Review',
@@ -560,8 +553,7 @@
       importConfirm: 'Replace current progress with the imported file?',
       target: 'Language: {name}',
       speed: 'Speed: {n}x',
-      ttsAuto: 'TTS: Auto (online + device)',
-      ttsBrowser: 'TTS: Device (Web Speech)',
+      ttsAuto: 'TTS: Auto (online)',
       modeSmart: 'Mode: Smart',
       modeManual: 'Mode: Manual',
       smartInfo: '🧠 Auto: {size} words in rotation · {base}+ repeats · accuracy {acc}',
@@ -632,11 +624,10 @@
     importErr: { ru:'Ошибка импорта: это не файл lrn', hi:'आयात विफल: मान्य lrn फ़ाइल नहीं', pl:'Błąd importu: to nie jest plik lrn', de:'Import fehlgeschlagen: keine gültige lrn-Datei', es:'Error de importación: no es un archivo lrn válido', fr:'Échec de l’import : fichier lrn invalide' },
     importConfirm: { ru:'Заменить текущий прогресс импортированным файлом?', hi:'मौजूदा प्रगति को आयात की गई फ़ाइल से बदलें?', pl:'Zastąpić bieżący postęp zaimportowanym plikiem?', de:'Aktuellen Fortschritt durch die importierte Datei ersetzen?', es:'¿Reemplazar el progreso actual con el archivo importado?', fr:'Remplacer la progression actuelle par le fichier importé ?' },
     autoNext: { ru:'Автопереход после ответа', hi:'उत्तर के बाद अपने-आप आगे बढ़ें', pl:'Automatyczne przejście po odpowiedzi', de:'Automatisch weiter nach Antwort', es:'Avance automático tras responder', fr:'Passage auto après la réponse' },
-    srcFolder: { ru:'Словарь: папка (vocabulary)', hi:'शब्दकोश: फ़ोल्डर (vocabulary)', pl:'Słownik: folder (vocabulary)', de:'Wörterbuch: Ordner (vocabulary)', es:'Diccionario: carpeta (vocabulary)', fr:'Dictionnaire : dossier (vocabulary)' },
+    srcFolderItem: { ru:'Словарь: папка ({name})', hi:'शब्दकोश: फ़ोल्डर ({name})', pl:'Słownik: folder ({name})', de:'Wörterbuch: Ordner ({name})', es:'Diccionario: carpeta ({name})', fr:'Dictionnaire : dossier ({name})' },
     srcSaved: { ru:'Словарь: мой файл (сохранён)', hi:'शब्दकोश: मेरी फ़ाइल (सहेजी)', pl:'Słownik: mój plik (zapisany)', de:'Wörterbuch: meine Datei (gespeichert)', es:'Diccionario: mi archivo (guardado)', fr:'Dictionnaire : mon fichier (enregistré)' },
     folderMissing: { ru:'Файл словаря в папке не найден', hi:'फ़ोल्डर में शब्दकोश फ़ाइल नहीं मिली', pl:'Nie znaleziono pliku słownika w folderze', de:'Wörterbuchdatei im Ordner nicht gefunden', es:'No se encontró el diccionario en la carpeta', fr:'Fichier de dictionnaire introuvable dans le dossier' },
-    ttsAuto: { ru:'TTS: Авто (онлайн + устройство)', pl:'TTS: Auto (online + urządzenie)', de:'TTS: Auto (Online + Gerät)', es:'TTS: Auto (online + dispositivo)', fr:'TTS : Auto (en ligne + appareil)' },
-    ttsBrowser: { ru:'TTS: Устройство (Web Speech)', pl:'TTS: Urządzenie (Web Speech)', de:'TTS: Gerät (Web Speech)', es:'TTS: Dispositivo (Web Speech)', fr:'TTS : Appareil (Web Speech)' }
+    ttsAuto: { ru:'TTS: Авто (онлайн)', pl:'TTS: Auto (online)', de:'TTS: Auto (Online)', es:'TTS: Auto (online)', fr:'TTS : Auto (en ligne)' }
   };
   Object.keys(NEW_STRINGS).forEach(function(key) {
     Object.keys(NEW_STRINGS[key]).forEach(function(code) { if (i18n[code]) i18n[code][key] = NEW_STRINGS[key][code]; });
@@ -691,6 +682,37 @@
       sel.appendChild(o);
     });
     sel.value = cur;
+  }
+
+  // Побудова списку словників у селекторі джерел (усі знайдені з vocabulary/ + збережений файл)
+  function rebuildSourceSelect() {
+    var sel = $('selSource');
+    var t = i18n[uiLang];
+    var items = folderDicts.length
+      ? folderDicts
+      : [{ path: DEFAULT_FOLDER_FILES[0], label: 'us-ua_1000.json' }];
+
+    sel.innerHTML = '';
+    items.forEach(function(item) {
+      var o = document.createElement('option');
+      o.value = 'folder:' + item.path;
+      o.text = t.srcFolderItem.replace('{name}', item.label);
+      sel.appendChild(o);
+    });
+
+    var optSaved = document.createElement('option');
+    optSaved.value = 'saved';
+    optSaved.text = t.srcSaved;
+    sel.appendChild(optSaved);
+
+    if (dictSource && dictSource.indexOf('folder:') === 0) {
+      sel.value = dictSource;
+      if (!sel.value) sel.value = 'folder:' + items[0].path;
+    } else if (dictSource === 'saved') {
+      sel.value = 'saved';
+    } else {
+      sel.value = 'folder:' + items[0].path;
+    }
   }
 
   function fmt(str, n, max) {
@@ -833,8 +855,8 @@
     var ro2 = $('selRate').options;
     for (var r = 0; r < ro2.length; r++) ro2[r].text = t.speed.split('{n}').join(ro2[r].value);
     $('selTtsEngine').options[0].text = t.ttsAuto;
-    $('selTtsEngine').options[1].text = t.ttsBrowser;
     rebuildTargetOptions();
+    rebuildSourceSelect();
     $('selDirection').options[0].text = t.dirToEn;
     $('selDirection').options[1].text = t.dirFromEn;
     $('lblAutoWord').textContent = t.autoWord;
@@ -842,8 +864,6 @@
     $('lblShowExamples').textContent = t.showExamples;
     $('lblSrs').textContent = t.srs;
     $('lblAutoNext').textContent = t.autoNext;
-    $('selSource').options[0].text = t.srcFolder;
-    $('selSource').options[1].text = t.srcSaved;
     $('btnExport').textContent = t.exportBtn;
     $('btnImport').textContent = t.importBtn;
     $('uploadHint').textContent = t.uploadHint;
@@ -940,7 +960,7 @@
         if (cfg.dir) $('selDirection').value = cfg.dir;
         if (cfg.target) savedTarget = cfg.target;
         if (cfg.tts) $('selTtsEngine').value = cfg.tts;
-        if (!$('selTtsEngine').value) $('selTtsEngine').value = 'auto';
+        if (!$('selTtsEngine').value || $('selTtsEngine').value === 'browser') $('selTtsEngine').value = 'auto';
         if (cfg.rate) $('selRate').value = cfg.rate;
         if (typeof cfg.autoWord === 'boolean') $('chkAutoSpeakWord').checked = cfg.autoWord;
         if (typeof cfg.autoEx === 'boolean') $('chkAutoSpeakExamples').checked = cfg.autoEx;
@@ -952,7 +972,8 @@
         if (typeof cfg.examplesEnabled === 'boolean') examplesEnabled = cfg.examplesEnabled;
         if (typeof cfg.srs === 'boolean') srsEnabled = cfg.srs;
         if (typeof cfg.autoNext === 'boolean') $('chkAutoNext').checked = cfg.autoNext;
-        if (cfg.source === 'folder' || cfg.source === 'saved') dictSource = cfg.source;
+        if (cfg.source === 'folder') dictSource = 'folder:' + DEFAULT_FOLDER_FILES[0];
+        else if (cfg.source === 'saved' || (typeof cfg.source === 'string' && cfg.source.indexOf('folder:') === 0)) dictSource = cfg.source;
         if (cfg.uiLang && i18n[cfg.uiLang]) uiLang = cfg.uiLang;
       }
     } catch (e) {}
@@ -1002,34 +1023,154 @@
       return a.length ? a : null;
     } catch (e) { return null; }
   }
-  function fetchFolderDict(cb) {
-    var i = 0;
-    (function next() {
-      if (i >= BUNDLED_PATHS.length || !window.fetch) return cb(null);
-      var url = BUNDLED_PATHS[i++];
-      fetch(url, { cache: 'no-cache' }).then(function(r) {
-        if (!r.ok) throw new Error('http');
-        return r.text();
-      }).then(function(txt) {
-        var list = null;
-        try { list = parseJsonData(txt); } catch (e) {}
-        if (list) cb(list); else next();
-      }, next);
-    })();
+
+  function normalizeFolderEntry(entry) {
+    if (typeof entry === 'string') {
+      var clean = entry.trim().replace(/^\.?\//, '');
+      if (!clean || !/\.json$/i.test(clean) || /(^|\/)index\.json$/i.test(clean)) return null;
+      var path = clean.indexOf('vocabulary/') === 0 ? clean : 'vocabulary/' + clean;
+      return { path: path, label: path.split('/').pop() };
+    }
+    if (entry && typeof entry === 'object' && typeof entry.file === 'string') {
+      var base = normalizeFolderEntry(entry.file);
+      if (!base) return null;
+      if (typeof entry.name === 'string' && entry.name.trim()) base.label = entry.name.trim();
+      return base;
+    }
+    return null;
   }
-  function useSaved(list) { dictSource = 'saved'; $('selSource').value = 'saved'; startWithWords(list); }
-  function useFolder(list) { dictSource = 'folder'; $('selSource').value = 'folder'; startWithWords(list); }
+
+  function parseManifestList(rawText) {
+    var parsed = JSON.parse(rawText.replace(/^\uFEFF/, '').trim());
+    var arr = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.files) ? parsed.files : null);
+    if (!arr) return [];
+    var seen = {}, res = [];
+    arr.forEach(function(it) {
+      var norm = normalizeFolderEntry(it);
+      if (norm && !seen[norm.path]) { seen[norm.path] = 1; res.push(norm); }
+    });
+    return res;
+  }
+
+  // Автоматичне виявлення всіх *.json у папці vocabulary/
+  // 1) через vocabulary/index.json (якщо є)
+  // 2) через GitHub API репозиторію (для *.github.io/<repo>/)
+  // 3) резервний список DEFAULT_FOLDER_FILES
+  function discoverFolderDicts(cb) {
+    if (!window.fetch) {
+      folderDicts = DEFAULT_FOLDER_FILES.map(normalizeFolderEntry).filter(Boolean);
+      return cb(folderDicts);
+    }
+
+    fetch('vocabulary/index.json', { cache: 'no-cache' }).then(function(r) {
+      if (!r.ok) throw new Error('no index');
+      return r.text();
+    }).then(function(txt) {
+      var list = parseManifestList(txt);
+      if (!list.length) throw new Error('empty index');
+      folderDicts = list;
+      cb(folderDicts);
+    }).catch(function() {
+      var host = (location && location.hostname) || '';
+      var m = host.match(/^([^.]+)\.github\.io$/i);
+      var segs = ((location && location.pathname) || '').split('/').filter(Boolean);
+      var repo = segs.length ? segs[0] : (m ? m[1] + '.github.io' : '');
+      if (m && repo) {
+        var apiUrl = 'https://api.github.com/repos/' + encodeURIComponent(m[1]) + '/' + encodeURIComponent(repo) + '/contents/vocabulary';
+        fetch(apiUrl, { cache: 'no-cache' }).then(function(r) {
+          if (!r.ok) throw new Error('gh api');
+          return r.json();
+        }).then(function(items) {
+          if (!Array.isArray(items)) throw new Error('not array');
+          var list = [];
+          items.forEach(function(it) {
+            if (it && it.type === 'file' && typeof it.name === 'string' && /\.json$/i.test(it.name) && it.name.toLowerCase() !== 'index.json') {
+              list.push({ path: 'vocabulary/' + it.name, label: it.name });
+            }
+          });
+          if (!list.length) throw new Error('no json files');
+          list.sort(function(a, b) { return a.label.localeCompare(b.label); });
+          folderDicts = list;
+          cb(folderDicts);
+        }).catch(function() {
+          folderDicts = DEFAULT_FOLDER_FILES.map(normalizeFolderEntry).filter(Boolean);
+          cb(folderDicts);
+        });
+      } else {
+        folderDicts = DEFAULT_FOLDER_FILES.map(normalizeFolderEntry).filter(Boolean);
+        cb(folderDicts);
+      }
+    });
+  }
+
+  function fetchFolderDictByPath(path, cb) {
+    if (!window.fetch || !path) return cb(null);
+    fetch(path, { cache: 'no-cache' }).then(function(r) {
+      if (!r.ok) throw new Error('http');
+      return r.text();
+    }).then(function(txt) {
+      var list = null;
+      try { list = parseJsonData(txt); } catch (e) {}
+      cb(list);
+    }).catch(function() { cb(null); });
+  }
+
+  function useSaved(list) {
+    dictSource = 'saved';
+    rebuildSourceSelect();
+    startWithWords(list);
+  }
+  function useFolderPath(path, list) {
+    dictSource = 'folder:' + path;
+    rebuildSourceSelect();
+    startWithWords(list);
+  }
   function showUploadPrompt() {
     $('gameSection').classList.add('hidden');
     $('uploadSection').classList.remove('hidden');
   }
+
   function initDictionary() {
-    var saved = getSavedDict();
-    if (saved && dictSource !== 'folder') return useSaved(saved);
-    fetchFolderDict(function(list) {
-      if (list) useFolder(list);
-      else if (saved) useSaved(saved);
-      else showUploadPrompt();
+    discoverFolderDicts(function(availableList) {
+      rebuildSourceSelect();
+      var saved = getSavedDict();
+
+      if (dictSource === 'saved' && saved) {
+        return useSaved(saved);
+      }
+
+      var targetPath = null;
+      if (dictSource && dictSource.indexOf('folder:') === 0) {
+        targetPath = dictSource.slice(7);
+      } else if (!saved && availableList.length) {
+        targetPath = availableList[0].path;
+      } else if (saved && !dictSource) {
+        return useSaved(saved);
+      } else if (availableList.length) {
+        targetPath = availableList[0].path;
+      }
+
+      if (targetPath) {
+        fetchFolderDictByPath(targetPath, function(list) {
+          if (list) {
+            useFolderPath(targetPath, list);
+          } else if (availableList.length && availableList[0].path !== targetPath) {
+            fetchFolderDictByPath(availableList[0].path, function(fallbackList) {
+              if (fallbackList) useFolderPath(availableList[0].path, fallbackList);
+              else if (saved) useSaved(saved);
+              else showUploadPrompt();
+            });
+          } else if (saved) {
+            useSaved(saved);
+          } else {
+            showUploadPrompt();
+          }
+        });
+      } else if (saved) {
+        useSaved(saved);
+      } else {
+        showUploadPrompt();
+      }
     });
   }
 
@@ -1135,68 +1276,7 @@
       audioPlayer.onerror = null;
       audioPlayer.pause();
     } catch (e) {}
-    try {
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-    } catch (e) {}
     highlightExample(-1);
-  }
-
-  function speakWithBrowser(text, rate, onSuccess, onFail) {
-    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
-      if (onFail) onFail();
-      return;
-    }
-    var token = speechToken;
-    try {
-      window.speechSynthesis.cancel();
-      var utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-US';
-      utter.rate = rate || 1.0;
-
-      var voices = cachedVoices.length ? cachedVoices : (window.speechSynthesis.getVoices() || []);
-      var preferred = null;
-      for (var i = 0; i < voices.length; i++) {
-        var v = voices[i];
-        if (v.lang && v.lang.toLowerCase().indexOf('en-us') === 0) {
-          preferred = v;
-          if (!v.localService) break;
-        }
-      }
-      if (!preferred) {
-        for (var j = 0; j < voices.length; j++) {
-          if (voices[j].lang && voices[j].lang.toLowerCase().indexOf('en') === 0) {
-            preferred = voices[j];
-            break;
-          }
-        }
-      }
-      if (preferred) utter.voice = preferred;
-
-      var finished = false;
-      var safetyTimer = setTimeout(function() {
-        if (!finished) {
-          finished = true;
-          if (token === speechToken && onSuccess) onSuccess();
-        }
-      }, Math.max(2500, text.length * 140 / (rate || 1)));
-
-      utter.onend = function() {
-        clearTimeout(safetyTimer);
-        if (finished) return;
-        finished = true;
-        if (token === speechToken && onSuccess) onSuccess();
-      };
-      utter.onerror = function() {
-        clearTimeout(safetyTimer);
-        if (finished) return;
-        finished = true;
-        if (token === speechToken && onFail) onFail();
-      };
-
-      window.speechSynthesis.speak(utter);
-    } catch (e) {
-      if (onFail) onFail();
-    }
   }
 
   function buildTtsQueue(text, engine) {
@@ -1205,15 +1285,10 @@
       se: { name: 'se', url: 'https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=' + enc },
       youdao: { name: 'youdao', url: 'https://dict.youdao.com/dictvoice?audio=' + enc + '&type=2' },
       google_us: { name: 'google_us', url: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-US&q=' + enc },
-      google_uk: { name: 'google_uk', url: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-GB&q=' + enc },
-      browser: { name: 'browser', browser: true }
+      google_uk: { name: 'google_uk', url: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-GB&q=' + enc }
     };
 
-    if (engine === 'browser') {
-      return [map.browser];
-    }
-
-    var defaultOrder = ['se', 'youdao', 'google_us', 'google_uk', 'browser'];
+    var defaultOrder = ['se', 'youdao', 'google_us', 'google_uk'];
     if (engine === 'auto' || !map[engine]) {
       return defaultOrder.map(function(k) { return map[k]; });
     }
@@ -1238,24 +1313,12 @@
       if (token !== speechToken) return;
       if (idx >= queue.length) {
         audioFailed = true;
-        setStatus('Audio error (' + engine + ') — no TTS source available');
+        setStatus('Audio error (' + engine + ')');
         if (onDone) onDone();
         return;
       }
 
       var item = queue[idx++];
-
-      if (item.browser) {
-        speakWithBrowser(text, rate, function() {
-          lastUsedEngine = 'browser';
-          if (!keepStatus) setStatus('');
-          if (onDone) onDone();
-        }, function() {
-          tryNext();
-        });
-        return;
-      }
-
       var advanced = false;
       var failOnce = function() {
         if (advanced || token !== speechToken) return;
@@ -1584,9 +1647,7 @@
 
   $('btnTestAudio').onclick = function() {
     stopSpeech();
-    var phrase = (uiLang === 'uk')
-      ? 'Audio is working properly. Sound check succeeded.'
-      : 'Audio is working properly. Sound check succeeded.';
+    var phrase = 'Audio is working properly. Sound check succeeded.';
     setStatus('Testing audio...');
     speakSingleText(phrase, parseFloat($('selRate').value), function() {
       if (!audioFailed) {
@@ -1659,20 +1720,35 @@
     e.target.value = '';
   };
   $('chkAutoNext').onchange = saveState;
+
   $('selSource').onchange = function() {
     var want = $('selSource').value;
     var prev = dictSource || 'saved';
-    if (want === 'folder') {
-      fetchFolderDict(function(list) {
-        if (list) { useFolder(list); saveState(); }
-        else { setStatus(i18n[uiLang].folderMissing); $('selSource').value = prev; }
+    if (want.indexOf('folder:') === 0) {
+      var path = want.slice(7);
+      fetchFolderDictByPath(path, function(list) {
+        if (list) {
+          useFolderPath(path, list);
+          saveState();
+        } else {
+          setStatus(i18n[uiLang].folderMissing);
+          dictSource = prev;
+          rebuildSourceSelect();
+        }
       });
     } else {
       var saved = getSavedDict();
-      if (saved) { useSaved(saved); saveState(); }
-      else { $('selSource').value = prev; $('fileInput').click(); }
+      if (saved) {
+        useSaved(saved);
+        saveState();
+      } else {
+        dictSource = prev;
+        rebuildSourceSelect();
+        $('fileInput').click();
+      }
     }
   };
+
   $('manualInput').oninput = updateOkBtn;
   $('chkAutoSpeakWord').onchange = saveState;
   $('chkAutoSpeakExamples').onchange = saveState;
