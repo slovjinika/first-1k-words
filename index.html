@@ -1276,6 +1276,9 @@
       audioPlayer.onerror = null;
       audioPlayer.pause();
     } catch (e) {}
+    try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    } catch (e) {}
     highlightExample(-1);
   }
 
@@ -1317,19 +1320,72 @@
     return chunks;
   }
 
-  function buildTtsQueueForChunk(chunkText, engine) {
+  function getGoogleLang(engine) {
+    return engine === 'google_uk' ? 'en-GB' : 'en-US';
+  }
+
+  function buildGoogleUrls(chunkText, engine) {
     var enc = encodeURIComponent(chunkText);
-    var map = {
-      google_us: { name: 'google_us', url: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-US&q=' + enc },
-      google_uk: { name: 'google_uk', url: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-GB&q=' + enc }
-    };
-    var order = ['google_us', 'google_uk'];
-    var primary = map[engine] ? engine : 'google_us';
-    var queue = [map[primary]];
-    order.forEach(function(k) {
-      if (k !== primary) queue.push(map[k]);
-    });
-    return queue;
+    var tl = getGoogleLang(engine);
+    return [
+      { name: engine, url: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=' + tl + '&q=' + enc },
+      { name: engine, url: 'https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=' + tl + '&q=' + enc }
+    ];
+  }
+
+  function speakWithBrowserSpeech(chunkText, rate, engine, onOk, onErr) {
+    if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
+      onErr();
+      return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(chunkText);
+      var targetLang = getGoogleLang(engine);
+      utter.lang = targetLang;
+      utter.rate = rate || 1.0;
+
+      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      if (voices && voices.length) {
+        var prefix = targetLang.toLowerCase();
+        var match = voices.find(function(v) { return v.lang && v.lang.toLowerCase() === prefix; })
+          || voices.find(function(v) { return v.lang && v.lang.toLowerCase().indexOf('en') === 0; });
+        if (match) utter.voice = match;
+      }
+
+      var settled = false;
+      var startTimer = setTimeout(function() {
+        if (!settled) {
+          settled = true;
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          onErr();
+        }
+      }, 2500);
+
+      utter.onstart = function() {
+        clearTimeout(startTimer);
+        if (onOk) onOk(engine + '_local');
+      };
+      utter.onend = function() {
+        clearTimeout(startTimer);
+        if (!settled) {
+          settled = true;
+          onOk(engine + '_local');
+        }
+      };
+      utter.onerror = function() {
+        clearTimeout(startTimer);
+        if (!settled) {
+          settled = true;
+          onErr();
+        }
+      };
+
+      window.speechSynthesis.speak(utter);
+      if (window.speechSynthesis.resume) window.speechSynthesis.resume();
+    } catch (e) {
+      onErr();
+    }
   }
 
   function speakSingleText(text, rate, onDoneRaw, keepStatus, onPlayingRaw) {
@@ -1348,6 +1404,13 @@
     var chunkIdx = 0;
     var anyPlayed = false;
 
+    function markPlayed(name) {
+      anyPlayed = true;
+      lastUsedEngine = name;
+      if (onPlayingRaw) onPlayingRaw(name);
+      if (!keepStatus) setStatus('');
+    }
+
     function playChunk() {
       if (token !== speechToken) return;
       if (chunkIdx >= chunks.length) {
@@ -1362,43 +1425,52 @@
         return;
       }
 
-      var queue = buildTtsQueueForChunk(chunks[chunkIdx++], engine);
-      var qIdx = 0;
+      var urls = buildGoogleUrls(chunks[chunkIdx++], engine);
+      var uIdx = 0;
 
-      function trySource() {
+      function tryRemoteUrl() {
         if (token !== speechToken) return;
-        if (qIdx >= queue.length) {
-          playChunk();
+        if (uIdx >= urls.length) {
+          speakWithBrowserSpeech(
+            chunks[chunkIdx - 1],
+            rate,
+            engine,
+            function(usedName) {
+              if (token !== speechToken) return;
+              markPlayed(usedName);
+              playChunk();
+            },
+            function() {
+              if (token !== speechToken) return;
+              playChunk();
+            }
+          );
           return;
         }
 
-        var item = queue[qIdx++];
+        var item = urls[uIdx++];
         var advanced = false;
         var failOnce = function() {
           if (advanced || token !== speechToken) return;
           advanced = true;
           clearTimeout(loadTimer);
           try { audioPlayer.onplaying = null; audioPlayer.onended = null; audioPlayer.onerror = null; audioPlayer.pause(); } catch (e) {}
-          trySource();
+          tryRemoteUrl();
         };
 
-        var loadTimer = setTimeout(failOnce, 4500);
+        var loadTimer = setTimeout(failOnce, 3500);
 
         audioPlayer.src = item.url;
         audioPlayer.playbackRate = rate || 1.0;
         audioPlayer.onplaying = function() {
           clearTimeout(loadTimer);
-          anyPlayed = true;
-          lastUsedEngine = item.name;
-          if (onPlayingRaw) onPlayingRaw(item.name);
-          if (!keepStatus) setStatus('');
+          markPlayed(item.name);
         };
         audioPlayer.onended = function() {
           clearTimeout(loadTimer);
           if (advanced) return;
           advanced = true;
-          anyPlayed = true;
-          lastUsedEngine = item.name;
+          markPlayed(item.name);
           if (token === speechToken) playChunk();
         };
         audioPlayer.onerror = failOnce;
@@ -1409,7 +1481,7 @@
         }
       }
 
-      trySource();
+      tryRemoteUrl();
     }
 
     playChunk();
