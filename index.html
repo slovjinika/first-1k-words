@@ -440,34 +440,34 @@
 (function() {
   var REQUIRED_REPEATS = 10;
   var ACTIVE_SIZE = 20;
-  var activeIds = []; // слова, що зараз «в колі»
+  var activeIds = [];
   var settingsHidden = false;
   var examplesHidden = false;
-  var dictSource = null;        // 'folder' | 'saved'
+  var dictSource = null;
   var autoNextTimer = null;
   var roundCounter = 0;
   var okTimer = null;
   var BUNDLED_PATHS = ['vocabulary/us-ua_1000.json', 'vocabulaby/us-ua_1000.json'];
-  var audioFailed = false;      // останнє озвучення не вдалось на жодному рушії
-  var lastUsedEngine = '';      // який рушій реально спрацював
-  var srs = {};                 // en -> { s: етап, d: час наступного повторення (мс) | null }
+  var audioFailed = false;
+  var lastUsedEngine = '';
+  var srs = {};
   var srsEnabled = true;
   var roundIsReview = false;
-  var skipSave = false;         // блокує збереження під час імпорту
-  var SRS_DAYS = [1, 3, 7, 14, 30, 60, 120];   // інтервали повторення, днів
+  var skipSave = false;
+  var SRS_DAYS = [1, 3, 7, 14, 30, 60, 120];
   var IO_KEYS = ['wt_dict_v13', 'wt_progress_v13', 'wt_active_v13', 'wt_smart_v14', 'wt_totals_v13', 'wt_settings_v13', 'wt_srs_v20'];
-  var examplesEnabled = true;   // false = блок прикладів повністю вимкнено
+  var examplesEnabled = true;
   var savedTarget = null;
   var dictLangs = ['ua', 'ru'];
-  var mode = 'smart';     // 'smart' (інтелектуальний) | 'manual'
-  var misses = {};        // en -> у скількох раундах була помилка
-  var smartDone = {};     // en -> true, слово вивчене в інтелектуальному режимі
-  var answerLog = [];     // останні відповіді з першої спроби: 1 / 0
-  var smartSize = 10;     // поточний розмір кола в інтелектуальному режимі
-  var sinceAdjust = 0;    // скільки відповідей від останньої підстройки
+  var mode = 'smart';
+  var misses = {};
+  var smartDone = {};
+  var answerLog = [];
+  var smartSize = 10;
+  var sinceAdjust = 0;
   var roundMistake = false;
   var words = [];
-  var progress = {}; // { "word_en": count }
+  var progress = {};
   var currentWord = null;
   var lastWordEn = null;
   var roundSolved = false;
@@ -583,7 +583,6 @@
     }
   };
 
-  // ---- Додаткові мови інтерфейсу (порядок значень = KEYS) ----
   var KEYS = ['title','testAudio','dirToEn','dirFromEn','autoWord','autoExamples','uploadHint','pickFile','learned','inCircle','modeSmart','modeManual','smartInfo','optRepeats','optActive','hideEx','showEx','score','reset','repeats','speakWord','speakSlow','examples','speakAll','placeholder','nextWord','allDone','resetConfirm','target','speed'];
   var PACKS = {
     ru: ['Тренажёр слов','🔊 Тест звука','Перевод ➔ EN','EN ➔ Перевод','Автоозвучка слова','Автоозвучка всех примеров после верного ответа','Выберите файл словаря (.json) на устройстве','📂 Выбрать JSON-файл','Выучено','В круге','Режим: Интеллектуальный','Режим: Ручной','🧠 Авто: круг {size} слов · повторов от {base} · точность {acc}','Повторов: {n}','В круге: {n} слов','🙈 Скрыть','👁 Показать','Верно: {c} | Ошибок: {w}','Сбросить','Повторов: {n} / {max}','🔊 Озвучить слово','🐢 Медленно','Примеры:','🔊 Озвучить все','Или введите ответ...','Следующее слово ➔','Поздравляем! Все слова выучены!','Сбросить весь прогресс?','Язык: {name}','Скорость: {n}x'],
@@ -699,7 +698,6 @@
     return str.split('{max}').join(m).split('{n}').join(n);
   }
 
-  // ---------- Інтелектуальний режим ----------
   function isMastered(en) {
     if (mode === 'smart') return !!smartDone[en] || (progress[en] || 0) >= 10;
     return (progress[en] || 0) >= REQUIRED_REPEATS;
@@ -1132,6 +1130,7 @@
   function stopSpeech() {
     speechToken++;
     try {
+      audioPlayer.onplaying = null;
       audioPlayer.onended = null;
       audioPlayer.onerror = null;
       audioPlayer.pause();
@@ -1142,7 +1141,6 @@
     highlightExample(-1);
   }
 
-  // Озвучення засобами браузера / операційної системи (Web Speech API)
   function speakWithBrowser(text, rate, onSuccess, onFail) {
     if (!window.speechSynthesis || typeof SpeechSynthesisUtterance === 'undefined') {
       if (onFail) onFail();
@@ -1201,7 +1199,6 @@
     }
   }
 
-  // Формує чергу джерел звуку: спочатку обраний рушій, далі запасні онлайн-сервіси та пристрій
   function buildTtsQueue(text, engine) {
     var enc = encodeURIComponent(text);
     var map = {
@@ -1216,15 +1213,11 @@
       return [map.browser];
     }
 
-    // Оптимальний порядок для GitHub Pages / HTTPS:
-    // StreamElements та Youdao рідше блокують Referer, далі Google та вбудований Web Speech
     var defaultOrder = ['se', 'youdao', 'google_us', 'google_uk', 'browser'];
     if (engine === 'auto' || !map[engine]) {
       return defaultOrder.map(function(k) { return map[k]; });
     }
 
-    // Якщо користувач обрав конкретний онлайн-рушій — ставимо його першим,
-    // але залишаємо запасні варіанти, щоб не залишати користувача без звуку
     var queue = [map[engine]];
     defaultOrder.forEach(function(k) {
       if (k !== engine) queue.push(map[k]);
@@ -1232,7 +1225,7 @@
     return queue;
   }
 
-  function speakSingleText(text, rate, onDoneRaw) {
+  function speakSingleText(text, rate, onDoneRaw, keepStatus) {
     var token = speechToken;
     var onDone = function() { if (token === speechToken && onDoneRaw) onDoneRaw(); };
     var engine = $('selTtsEngine').value;
@@ -1255,7 +1248,7 @@
       if (item.browser) {
         speakWithBrowser(text, rate, function() {
           lastUsedEngine = 'browser';
-          setStatus('');
+          if (!keepStatus) setStatus('');
           if (onDone) onDone();
         }, function() {
           tryNext();
@@ -1268,11 +1261,10 @@
         if (advanced || token !== speechToken) return;
         advanced = true;
         clearTimeout(loadTimer);
-        try { audioPlayer.onended = null; audioPlayer.onerror = null; audioPlayer.pause(); } catch (e) {}
+        try { audioPlayer.onplaying = null; audioPlayer.onended = null; audioPlayer.onerror = null; audioPlayer.pause(); } catch (e) {}
         tryNext();
       };
 
-      // Таймаут 3.5 сек на випадок, якщо зовнішній сервер зависне на GitHub Pages
       var loadTimer = setTimeout(failOnce, 3500);
 
       audioPlayer.src = item.url;
@@ -1280,7 +1272,7 @@
       audioPlayer.onplaying = function() {
         clearTimeout(loadTimer);
         lastUsedEngine = item.name;
-        setStatus('');
+        if (!keepStatus) setStatus('');
       };
       audioPlayer.onended = function() {
         clearTimeout(loadTimer);
@@ -1592,10 +1584,15 @@
 
   $('btnTestAudio').onclick = function() {
     stopSpeech();
+    var phrase = (uiLang === 'uk')
+      ? 'Audio is working properly. Sound check succeeded.'
+      : 'Audio is working properly. Sound check succeeded.';
     setStatus('Testing audio...');
-    speakSingleText('Hello! Audio is working properly.', parseFloat($('selRate').value), function() {
-      if (!audioFailed) setStatus('Audio OK (' + (lastUsedEngine || $('selTtsEngine').value) + ')');
-    });
+    speakSingleText(phrase, parseFloat($('selRate').value), function() {
+      if (!audioFailed) {
+        setStatus('Audio OK — sound is working (' + (lastUsedEngine || $('selTtsEngine').value) + ')');
+      }
+    }, true);
   };
 
   $('selUiLang').onchange = function() {
