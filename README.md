@@ -3,6 +3,7 @@
 A lightweight, open-source vocabulary trainer that lives in **a single HTML file**. No build step, no dependencies, no accounts, no tracking. Load your own word list, and lrn quizzes you with multiple-choice and typed answers, reads words and example sentences aloud, and adapts its difficulty to how well you are doing.
 
 It was built with Android in mind (open it in Chrome and add it to your home screen), but it works in any modern browser.
+![lrn](img/image.jpg)
 
 ## Features
 
