@@ -326,12 +326,11 @@
       <option value="ru">Мова: Русский (RU)</option>
     </select>
     <select id="selTtsEngine">
-      <option value="auto">TTS: Авто (Онлайн + Android)</option>
+      <option value="auto">TTS: Авто (онлайн)</option>
       <option value="se">TTS: StreamElements (US)</option>
       <option value="google_us">TTS: Google (US)</option>
       <option value="google_uk">TTS: Google (UK)</option>
       <option value="youdao">TTS: Youdao (US)</option>
-      <option value="system">TTS: Системний (Android)</option>
     </select>
     <select id="selRate">
       <option value="1">Швидкість: 1.0x</option>
@@ -448,7 +447,7 @@
   var roundCounter = 0;
   var okTimer = null;
   var BUNDLED_PATHS = ['vocabulary/us-ua_1000.json', 'vocabulaby/us-ua_1000.json'];
-  var sysVoices = [];
+  var audioFailed = false;      // останнє озвучення не вдалось на жодному рушії
   var srs = {};                 // en -> { s: етап, d: час наступного повторення (мс) | null }
   var srsEnabled = true;
   var roundIsReview = false;
@@ -502,8 +501,7 @@
       importConfirm: 'Замінити поточний прогрес імпортованим файлом?',
       target: 'Мова: {name}',
       speed: 'Швидкість: {n}x',
-      ttsAuto: 'TTS: Авто (Онлайн + Android)',
-      ttsSystem: 'TTS: Системний (Android)',
+      ttsAuto: 'TTS: Авто (онлайн)',
       modeSmart: 'Режим: Інтелектуальний',
       modeManual: 'Режим: Ручний',
       smartInfo: '🧠 Авто: коло {size} слів · повторів від {base} · точність {acc}',
@@ -548,8 +546,7 @@
       importConfirm: 'Replace current progress with the imported file?',
       target: 'Language: {name}',
       speed: 'Speed: {n}x',
-      ttsAuto: 'TTS: Auto (Online + Android)',
-      ttsSystem: 'TTS: System Android',
+      ttsAuto: 'TTS: Auto (online)',
       modeSmart: 'Mode: Smart',
       modeManual: 'Mode: Manual',
       smartInfo: '🧠 Auto: {size} words in rotation · {base}+ repeats · accuracy {acc}',
@@ -829,7 +826,6 @@
     var ro2 = $('selRate').options;
     for (var r = 0; r < ro2.length; r++) ro2[r].text = t.speed.split('{n}').join(ro2[r].value);
     $('selTtsEngine').options[0].text = t.ttsAuto;
-    $('selTtsEngine').options[5].text = t.ttsSystem;
     rebuildTargetOptions();
     $('selDirection').options[0].text = t.dirToEn;
     $('selDirection').options[1].text = t.dirFromEn;
@@ -936,6 +932,7 @@
         if (cfg.dir) $('selDirection').value = cfg.dir;
         if (cfg.target) savedTarget = cfg.target;
         if (cfg.tts) $('selTtsEngine').value = cfg.tts;
+        if (!$('selTtsEngine').value) $('selTtsEngine').value = 'auto';   // напр. збережений раніше «system»
         if (cfg.rate) $('selRate').value = cfg.rate;
         if (typeof cfg.autoWord === 'boolean') $('chkAutoSpeakWord').checked = cfg.autoWord;
         if (typeof cfg.autoEx === 'boolean') $('chkAutoSpeakExamples').checked = cfg.autoEx;
@@ -1128,12 +1125,6 @@
   function stopSpeech() {
     speechToken++;
     try { audioPlayer.onended = null; audioPlayer.onerror = null; audioPlayer.pause(); } catch (e) {}
-    try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {}
-    // на Android cancel() іноді не зупиняє поточну фразу: повторюємо, якщо нове озвучення не почалось
-    var tk = speechToken;
-    setTimeout(function() {
-      try { if (tk === speechToken && window.speechSynthesis && window.speechSynthesis.speaking) window.speechSynthesis.cancel(); } catch (e) {}
-    }, 150);
     highlightExample(-1);
   }
 
@@ -1152,77 +1143,20 @@
     return map[engine] ? [map[engine]] : [];
   }
 
-  function loadVoices() {
-    try { sysVoices = window.speechSynthesis.getVoices() || []; } catch (e) {}
-  }
-  function pickEnVoice() {
-    var en = sysVoices.filter(function(v) { return /^en[-_]/i.test(v.lang); });
-    var us = en.filter(function(v) { return /^en[-_]US$/i.test(v.lang); });
-    return us[0] || en[0] || null;
-  }
-  var sysUtter = null; // тримаємо посилання, інакше Chrome може збирати utterance до onend
-
-  function speakViaSystem(text, rate, onDone) {
-    var synth = window.speechSynthesis;
-    var finished = false;
-    var finish = function() { if (finished) return; finished = true; if (onDone) onDone(); };
-    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
-      setStatus('System TTS unavailable');
-      finish();
-      return;
-    }
-    var token = speechToken;
-    try {
-      if (!sysVoices.length) loadVoices();
-      if (synth.speaking || synth.pending) synth.cancel();
-      // після cancel() Android Chrome потребує невеликої паузи перед новим speak()
-      setTimeout(function() {
-        if (token !== speechToken) return;
-        var u = new SpeechSynthesisUtterance(text);
-        var v = pickEnVoice();
-        if (v) { u.voice = v; u.lang = v.lang; }
-        else {
-          u.lang = 'en-US';
-          if (sysVoices.length) setStatus('No English voice installed in system TTS');
-        }
-        u.rate = rate || 1.0;
-        u.volume = 1.0;
-        u.onend = finish;
-        u.onerror = function(e) {
-          var err = e && e.error;
-          if (err && err !== 'canceled' && err !== 'interrupted') setStatus('System TTS error: ' + err);
-          finish();
-        };
-        sysUtter = u;
-        if (synth.paused) synth.resume();
-        synth.speak(u);
-        setTimeout(finish, Math.max(1500, text.length * 95 / (rate || 1)) + 1500);
-      }, 80);
-    } catch (e) {
-      finish();
-    }
-  }
-
   function speakSingleText(text, rate, onDoneRaw) {
     var token = speechToken;
     var onDone = function() { if (token === speechToken && onDoneRaw) onDoneRaw(); };
     var engine = $('selTtsEngine').value;
-    if (engine === 'system') {
-      speakViaSystem(text, rate, onDone);
-      return;
-    }
+    audioFailed = false;
     var urls = buildTtsUrls(text, engine);
     var idx = 0;
 
     function tryNext() {
       if (token !== speechToken) return;
       if (idx >= urls.length) {
-        if (engine === 'auto') {
-          speakViaSystem(text, rate, onDone);
-        } else {
-          setStatus('Audio error (' + engine + ')');
-          if (onDone) onDone();
-        }
+        audioFailed = true;
+        setStatus('Audio error (' + engine + ')');
+        if (onDone) onDone();
         return;
       }
       var url = urls[idx++];
@@ -1549,7 +1483,7 @@
     stopSpeech();
     setStatus('Testing audio...');
     speakSingleText('Hello! Audio is working properly.', parseFloat($('selRate').value), function() {
-      setStatus('Audio OK (' + $('selTtsEngine').value + ')');
+      if (!audioFailed) setStatus('Audio OK (' + $('selTtsEngine').value + ')');
     });
   };
 
@@ -1698,7 +1632,6 @@
   if (window.addEventListener) window.addEventListener('pagehide', saveState);
   if (document.addEventListener) document.addEventListener('visibilitychange', function() { if (document.hidden) saveState(); });
   uiLang = detectLang();
-  try { if (window.speechSynthesis) { window.speechSynthesis.onvoiceschanged = loadVoices; loadVoices(); } } catch (e) {}
   buildUiLangSelect();
   loadSettings();
   applyUiLanguage();
