@@ -331,10 +331,7 @@
       <option value="ru">Мова: Русский (RU)</option>
     </select>
     <select id="selTtsEngine">
-      <option value="auto">TTS: Авто (онлайн)</option>
-      <option value="se">TTS: StreamElements (US)</option>
-      <option value="youdao">TTS: Youdao (US)</option>
-      <option value="google_us">TTS: Google (US)</option>
+      <option value="google_us" selected>TTS: Google (US)</option>
       <option value="google_uk">TTS: Google (UK)</option>
     </select>
     <select id="selRate">
@@ -854,7 +851,7 @@
     document.documentElement.dir = (uiLang === 'ar') ? 'rtl' : 'ltr';
     var ro2 = $('selRate').options;
     for (var r = 0; r < ro2.length; r++) ro2[r].text = t.speed.split('{n}').join(ro2[r].value);
-    $('selTtsEngine').options[0].text = t.ttsAuto;
+
     rebuildTargetOptions();
     rebuildSourceSelect();
     $('selDirection').options[0].text = t.dirToEn;
@@ -959,8 +956,11 @@
         var cfg = JSON.parse(s);
         if (cfg.dir) $('selDirection').value = cfg.dir;
         if (cfg.target) savedTarget = cfg.target;
-        if (cfg.tts) $('selTtsEngine').value = cfg.tts;
-        if (!$('selTtsEngine').value || $('selTtsEngine').value === 'browser') $('selTtsEngine').value = 'auto';
+        if (cfg.tts && (cfg.tts === 'google_us' || cfg.tts === 'google_uk')) {
+          $('selTtsEngine').value = cfg.tts;
+        } else {
+          $('selTtsEngine').value = 'google_us';
+        }
         if (cfg.rate) $('selRate').value = cfg.rate;
         if (typeof cfg.autoWord === 'boolean') $('chkAutoSpeakWord').checked = cfg.autoWord;
         if (typeof cfg.autoEx === 'boolean') $('chkAutoSpeakExamples').checked = cfg.autoEx;
@@ -1279,23 +1279,55 @@
     highlightExample(-1);
   }
 
-  function buildTtsQueue(text, engine) {
-    var enc = encodeURIComponent(text);
+  function splitSpeakChunks(text) {
+    var clean = String(text || '').trim();
+    if (!clean) return [];
+    if (clean.length <= 180) return [clean];
+    var parts = clean.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) || [clean];
+    var chunks = [];
+    var buf = '';
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i].trim();
+      if (!p) continue;
+      if (p.length > 180) {
+        if (buf) { chunks.push(buf); buf = ''; }
+        var words = p.split(/\s+/);
+        var wbuf = '';
+        for (var w = 0; w < words.length; w++) {
+          var cand = wbuf ? (wbuf + ' ' + words[w]) : words[w];
+          if (cand.length > 180 && wbuf) {
+            chunks.push(wbuf);
+            wbuf = words[w];
+          } else {
+            wbuf = cand;
+          }
+        }
+        if (wbuf) chunks.push(wbuf);
+      } else {
+        var joined = buf ? (buf + ' ' + p) : p;
+        if (joined.length > 180 && buf) {
+          chunks.push(buf);
+          buf = p;
+        } else {
+          buf = joined;
+        }
+      }
+    }
+    if (buf) chunks.push(buf);
+    return chunks;
+  }
+
+  function buildTtsQueueForChunk(chunkText, engine) {
+    var enc = encodeURIComponent(chunkText);
     var map = {
-      se: { name: 'se', url: 'https://api.streamelements.com/kappa/v2/speech?voice=Brian&text=' + enc },
-      youdao: { name: 'youdao', url: 'https://dict.youdao.com/dictvoice?audio=' + enc + '&type=2' },
       google_us: { name: 'google_us', url: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-US&q=' + enc },
       google_uk: { name: 'google_uk', url: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-GB&q=' + enc }
     };
-
-    var defaultOrder = ['google_us', 'se', 'youdao', 'google_uk'];
-    if (engine === 'auto' || !map[engine]) {
-      return defaultOrder.map(function(k) { return map[k]; });
-    }
-
-    var queue = [map[engine]];
-    defaultOrder.forEach(function(k) {
-      if (k !== engine) queue.push(map[k]);
+    var order = ['google_us', 'google_uk'];
+    var primary = map[engine] ? engine : 'google_us';
+    var queue = [map[primary]];
+    order.forEach(function(k) {
+      if (k !== primary) queue.push(map[k]);
     });
     return queue;
   }
@@ -1304,15 +1336,22 @@
     var token = speechToken;
     var onDone = function() { if (token === speechToken && onDoneRaw) onDoneRaw(); };
     var engine = $('selTtsEngine').value;
+    if (engine !== 'google_us' && engine !== 'google_uk') engine = 'google_us';
+    var chunks = splitSpeakChunks(text);
+    if (!chunks.length) {
+      if (onDone) onDone();
+      return;
+    }
+
     audioFailed = false;
     lastUsedEngine = '';
-    var queue = buildTtsQueue(text, engine);
-    var idx = 0;
+    var chunkIdx = 0;
+    var anyPlayed = false;
 
-    function tryNext() {
+    function playChunk() {
       if (token !== speechToken) return;
-      if (idx >= queue.length) {
-        if (lastUsedEngine) {
+      if (chunkIdx >= chunks.length) {
+        if (anyPlayed) {
           audioFailed = false;
           if (onDone) onDone();
           return;
@@ -1323,41 +1362,57 @@
         return;
       }
 
-      var item = queue[idx++];
-      var advanced = false;
-      var failOnce = function() {
-        if (advanced || token !== speechToken) return;
-        advanced = true;
-        clearTimeout(loadTimer);
-        try { audioPlayer.onplaying = null; audioPlayer.onended = null; audioPlayer.onerror = null; audioPlayer.pause(); } catch (e) {}
-        tryNext();
-      };
+      var queue = buildTtsQueueForChunk(chunks[chunkIdx++], engine);
+      var qIdx = 0;
 
-      var loadTimer = setTimeout(failOnce, 3500);
+      function trySource() {
+        if (token !== speechToken) return;
+        if (qIdx >= queue.length) {
+          playChunk();
+          return;
+        }
 
-      audioPlayer.src = item.url;
-      audioPlayer.playbackRate = rate || 1.0;
-      audioPlayer.onplaying = function() {
-        clearTimeout(loadTimer);
-        lastUsedEngine = item.name;
-        if (onPlayingRaw) onPlayingRaw(item.name);
-        if (!keepStatus) setStatus('');
-      };
-      audioPlayer.onended = function() {
-        clearTimeout(loadTimer);
-        if (advanced) return;
-        advanced = true;
-        lastUsedEngine = item.name;
-        if (token === speechToken && onDone) onDone();
-      };
-      audioPlayer.onerror = failOnce;
+        var item = queue[qIdx++];
+        var advanced = false;
+        var failOnce = function() {
+          if (advanced || token !== speechToken) return;
+          advanced = true;
+          clearTimeout(loadTimer);
+          try { audioPlayer.onplaying = null; audioPlayer.onended = null; audioPlayer.onerror = null; audioPlayer.pause(); } catch (e) {}
+          trySource();
+        };
 
-      var p = audioPlayer.play();
-      if (p && typeof p.catch === 'function') {
-        p.catch(failOnce);
+        var loadTimer = setTimeout(failOnce, 4500);
+
+        audioPlayer.src = item.url;
+        audioPlayer.playbackRate = rate || 1.0;
+        audioPlayer.onplaying = function() {
+          clearTimeout(loadTimer);
+          anyPlayed = true;
+          lastUsedEngine = item.name;
+          if (onPlayingRaw) onPlayingRaw(item.name);
+          if (!keepStatus) setStatus('');
+        };
+        audioPlayer.onended = function() {
+          clearTimeout(loadTimer);
+          if (advanced) return;
+          advanced = true;
+          anyPlayed = true;
+          lastUsedEngine = item.name;
+          if (token === speechToken) playChunk();
+        };
+        audioPlayer.onerror = failOnce;
+
+        var p = audioPlayer.play();
+        if (p && typeof p.catch === 'function') {
+          p.catch(failOnce);
+        }
       }
+
+      trySource();
     }
-    tryNext();
+
+    playChunk();
   }
 
   function speakAllExamples(onComplete) {
@@ -1598,13 +1653,8 @@
       } else if (hasEx) {
         speakAllExamples(afterAll);
       }
-      if (autoNext) {
-        if (autoWord || hasEx) {
-          var chars = (autoWord ? currentWord.en.length : 0) + (hasEx ? currentWord.example.length : 0);
-          goNext(4000 + chars * 130 / (rate || 1));
-        } else {
-          goNext(1300);
-        }
+      if (autoNext && !autoWord && !hasEx) {
+        goNext(1300);
       }
     } else {
       wrongTotal++;
