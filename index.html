@@ -306,7 +306,7 @@
     <strong id="appTitle">lrn</strong>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
       <button class="btn-sm" id="btnSettings" title="Налаштування">⚙️</button>
-      <button class="btn-sm" id="btnTestAudio">🔊 Тест звуку</button>
+      <button class="btn-sm hidden" id="btnTestAudio">🔊 Тест звуку</button>
       <select id="selUiLang" class="btn-sm" style="width:auto" title="Language"></select>
       <button class="btn-sm" id="btnChangeFile" title="Завантажити інший JSON">📂 JSON</button>
     </div>
@@ -324,7 +324,7 @@
     </select>
     <select id="selDirection">
       <option value="to_en">Переклад ➔ EN</option>
-      <option value="from_en">EN ➔ Переклад</option>
+      <option value="from_en" selected>EN ➔ Переклад</option>
     </select>
     <select id="selTargetLang">
       <option value="ua">Мова: Українська (UA)</option>
@@ -1288,7 +1288,7 @@
       google_uk: { name: 'google_uk', url: 'https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-GB&q=' + enc }
     };
 
-    var defaultOrder = ['se', 'youdao', 'google_us', 'google_uk'];
+    var defaultOrder = ['google_us', 'se', 'youdao', 'google_uk'];
     if (engine === 'auto' || !map[engine]) {
       return defaultOrder.map(function(k) { return map[k]; });
     }
