@@ -282,6 +282,8 @@
     padding: 8px 12px;
     margin-bottom: 12px;
   }
+  .io-row { display: flex; gap: 8px; margin-bottom: 12px; }
+  .io-row .btn-sm { flex: 1; }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -360,7 +362,16 @@
       <input type="checkbox" id="chkShowExamples" checked>
       <span id="lblShowExamples">Show examples block</span>
     </label>
+    <label>
+      <input type="checkbox" id="chkSrs" checked>
+      <span id="lblSrs">Spaced repetition</span>
+    </label>
   </div>
+  <div class="io-row">
+    <button class="btn-sm" id="btnExport">📤 Export progress</button>
+    <button class="btn-sm" id="btnImport">📥 Import progress</button>
+  </div>
+  <input type="file" id="progressInput" accept=".json,application/json" class="hidden">
   </div>
 
   <div id="uploadSection" class="upload-box">
@@ -417,6 +428,12 @@
   var activeIds = []; // слова, що зараз «в колі»
   var settingsHidden = false;
   var examplesHidden = false;
+  var srs = {};                 // en -> { s: етап, d: час наступного повторення (мс) | null }
+  var srsEnabled = true;
+  var roundIsReview = false;
+  var skipSave = false;         // блокує збереження під час імпорту
+  var SRS_DAYS = [1, 3, 7, 14, 30, 60, 120];   // інтервали повторення, днів
+  var IO_KEYS = ['wt_dict_v13', 'wt_progress_v13', 'wt_active_v13', 'wt_smart_v14', 'wt_totals_v13', 'wt_settings_v13', 'wt_srs_v20'];
   var examplesEnabled = true;   // false = блок прикладів повністю вимкнено
   var savedTarget = null;
   var dictLangs = ['ua', 'ru'];
@@ -451,6 +468,13 @@
       learned: 'Вивчено',
       inCircle: 'У колі',
       showExamples: 'Показувати блок прикладів',
+      srs: 'Інтервальне повторення (повторювати вивчені слова)',
+      review: '🔁 Повторення',
+      exportBtn: '📤 Експорт прогресу',
+      importBtn: '📥 Імпорт прогресу',
+      importOk: 'Прогрес імпортовано',
+      importErr: 'Помилка імпорту: це не файл lrn',
+      importConfirm: 'Замінити поточний прогрес імпортованим файлом?',
       target: 'Мова: {name}',
       speed: 'Швидкість: {n}x',
       ttsAuto: 'TTS: Авто (Онлайн + Android)',
@@ -486,6 +510,13 @@
       learned: 'Mastered',
       inCircle: 'In rotation',
       showExamples: 'Show examples block',
+      srs: 'Spaced repetition (review learned words)',
+      review: '🔁 Review',
+      exportBtn: '📤 Export progress',
+      importBtn: '📥 Import progress',
+      importOk: 'Progress imported',
+      importErr: 'Import failed: not a valid lrn file',
+      importConfirm: 'Replace current progress with the imported file?',
       target: 'Language: {name}',
       speed: 'Speed: {n}x',
       ttsAuto: 'TTS: Auto (Online + Android)',
@@ -544,6 +575,8 @@
   Object.keys(PACKS2).forEach(function(k) { PACKS[k] = PACKS2[k]; });
   var UI_NAMES2 = { cs:'Čeština', nl:'Nederlands', ro:'Română', sv:'Svenska', bg:'Български', hu:'Magyar', id:'Indonesia', vi:'Tiếng Việt', zh:'中文', ja:'日本語', ko:'한국어', ar:'العربية' };
   Object.keys(UI_NAMES2).forEach(function(k) { UI_NAMES[k] = UI_NAMES2[k]; });
+  PACKS.hi = ['शब्द प्रशिक्षक','🔊 ध्वनि जाँच','अनुवाद ➔ EN','EN ➔ अनुवाद','शब्द अपने-आप बोलें','सही उत्तर के बाद सभी उदाहरण अपने-आप बोलें','डिवाइस से शब्दकोश फ़ाइल (.json) चुनें','📂 JSON फ़ाइल चुनें','याद किए','चक्र में','मोड: स्मार्ट','मोड: मैनुअल','🧠 ऑटो: चक्र में {size} शब्द · {base} से दोहराव · सटीकता {acc}','दोहराव: {n}','चक्र में: {n} शब्द','🙈 छिपाएँ','👁 दिखाएँ','सही: {c} | गलत: {w}','रीसेट','दोहराव: {n} / {max}','🔊 शब्द बोलें','🐢 धीरे','उदाहरण:','🔊 सभी बोलें','या उत्तर लिखें...','अगला शब्द ➔','बधाई हो! सभी शब्द याद हो गए!','सारी प्रगति रीसेट करें?','भाषा: {name}','गति: {n}x'];
+  UI_NAMES.hi = 'हिन्दी';
 
   Object.keys(PACKS).forEach(function(code) {
     var o = {};
@@ -552,7 +585,14 @@
   });
   // Нові рядки, додані пізніше за основні пакети (мова → переклад)
   var NEW_STRINGS = {
-    showExamples: { ru:'Показывать блок примеров', pl:'Pokaż blok przykładów', de:'Beispielblock anzeigen', es:'Mostrar bloque de ejemplos', fr:'Afficher le bloc d’exemples', it:'Mostra blocco esempi', pt:'Mostrar bloco de exemplos', tr:'Örnek bölümünü göster', cs:'Zobrazit blok příkladů', nl:'Voorbeeldenblok tonen', ro:'Afișează blocul de exemple', sv:'Visa exempelblocket', bg:'Показвай блока с примери', hu:'Példablokk megjelenítése', id:'Tampilkan blok contoh', vi:'Hiện khối ví dụ', zh:'显示例句区块', ja:'例文ブロックを表示', ko:'예문 블록 표시', ar:'إظهار قسم الأمثلة' }
+    showExamples: { ru:'Показывать блок примеров', pl:'Pokaż blok przykładów', de:'Beispielblock anzeigen', es:'Mostrar bloque de ejemplos', fr:'Afficher le bloc d’exemples', it:'Mostra blocco esempi', pt:'Mostrar bloco de exemplos', tr:'Örnek bölümünü göster', cs:'Zobrazit blok příkladů', nl:'Voorbeeldenblok tonen', ro:'Afișează blocul de exemple', sv:'Visa exempelblocket', bg:'Показвай блока с примери', hu:'Példablokk megjelenítése', id:'Tampilkan blok contoh', vi:'Hiện khối ví dụ', zh:'显示例句区块', ja:'例文ブロックを表示', ko:'예문 블록 표시', ar:'إظهار قسم الأمثلة', hi:'उदाहरण ब्लॉक दिखाएँ' },
+    srs: { ru:'Интервальное повторение (повторять выученные слова)', hi:'अंतराल दोहराव (याद किए शब्दों की समीक्षा)', pl:'Powtórki w odstępach (powtarzaj opanowane słowa)', de:'Verteilte Wiederholung (gelernte Wörter wiederholen)', es:'Repetición espaciada (repasar palabras aprendidas)', fr:'Répétition espacée (revoir les mots appris)' },
+    review: { ru:'🔁 Повторение', hi:'🔁 समीक्षा', pl:'🔁 Powtórka', de:'🔁 Wiederholung', es:'🔁 Repaso', fr:'🔁 Révision' },
+    exportBtn: { ru:'📤 Экспорт прогресса', hi:'📤 प्रगति निर्यात करें', pl:'📤 Eksportuj postęp', de:'📤 Fortschritt exportieren', es:'📤 Exportar progreso', fr:'📤 Exporter la progression' },
+    importBtn: { ru:'📥 Импорт прогресса', hi:'📥 प्रगति आयात करें', pl:'📥 Importuj postęp', de:'📥 Fortschritt importieren', es:'📥 Importar progreso', fr:'📥 Importer la progression' },
+    importOk: { ru:'Прогресс импортирован', hi:'प्रगति आयात हो गई', pl:'Postęp zaimportowany', de:'Fortschritt importiert', es:'Progreso importado', fr:'Progression importée' },
+    importErr: { ru:'Ошибка импорта: это не файл lrn', hi:'आयात विफल: मान्य lrn फ़ाइल नहीं', pl:'Błąd importu: to nie jest plik lrn', de:'Import fehlgeschlagen: keine gültige lrn-Datei', es:'Error de importación: no es un archivo lrn válido', fr:'Échec de l’import : fichier lrn invalide' },
+    importConfirm: { ru:'Заменить текущий прогресс импортированным файлом?', hi:'मौजूदा प्रगति को आयात की गई फ़ाइल से बदलें?', pl:'Zastąpić bieżący postęp zaimportowanym plikiem?', de:'Aktuellen Fortschritt durch die importierte Datei ersetzen?', es:'¿Reemplazar el progreso actual con el archivo importado?', fr:'Remplacer la progression actuelle par le fichier importé ?' }
   };
   Object.keys(NEW_STRINGS).forEach(function(key) {
     Object.keys(NEW_STRINGS[key]).forEach(function(code) { if (i18n[code]) i18n[code][key] = NEW_STRINGS[key][code]; });
@@ -627,6 +667,52 @@
     return Math.min(15, smartBase() + 2 * Math.min(misses[en] || 0, 4));
   }
 
+  function isDue(en) {
+    var e = srs[en];
+    return !!(srsEnabled && e && e.d !== null && e.d <= Date.now());
+  }
+  function scheduleMastered(en) {
+    var e = srs[en];
+    if (!e) srs[en] = { s: 0, d: Date.now() + SRS_DAYS[0] * 864e5 };
+    else if (e.d === null) e.d = Date.now() + SRS_DAYS[e.s] * 864e5;
+  }
+  function advanceSrs(en) {
+    var e = srs[en];
+    e.s = Math.min(e.s + 1, SRS_DAYS.length - 1);
+    e.d = Date.now() + SRS_DAYS[e.s] * 864e5;
+  }
+  // Помилка на повторенні: слово вчиться знову (потрібно ще ~2 вдалі відповіді), етап знижується
+  function relearn(en) {
+    var e = srs[en];
+    e.s = Math.max(0, e.s - 1);
+    e.d = null;
+    delete smartDone[en];
+    var req = (mode === 'smart') ? requiredFor(en) : REQUIRED_REPEATS;
+    progress[en] = Math.max(0, Math.min(progress[en] || 0, req) - 2);
+  }
+
+  function exportProgress() {
+    saveState();
+    var data = {};
+    IO_KEYS.forEach(function(k) { var v = localStorage.getItem(k); if (v) data[k] = JSON.parse(v); });
+    var blob = new Blob([JSON.stringify({ app: 'lrn', version: 1, exported: new Date().toISOString(), data: data })], { type: 'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'lrn-progress-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function() { document.body.removeChild(a); URL.revokeObjectURL(a.href); }, 1000);
+  }
+  function importProgress(text) {
+    var obj = JSON.parse(text.replace(/^\uFEFF/, ''));
+    if (!obj || obj.app !== 'lrn' || !obj.data) throw new Error('bad file');
+    if (!confirm(i18n[uiLang].importConfirm)) return;
+    skipSave = true;
+    IO_KEYS.forEach(function(k) { if (obj.data[k] !== undefined) localStorage.setItem(k, JSON.stringify(obj.data[k])); });
+    setStatus(i18n[uiLang].importOk);
+    setTimeout(function() { location.reload(); }, 400);
+  }
+
   function currentActiveSize() {
     return mode === 'smart' ? smartSize : ACTIVE_SIZE;
   }
@@ -665,7 +751,8 @@
   function updateBadge() {
     if (!currentWord) return;
     var en = currentWord.en;
-    $('repeatBadge').textContent = fmt(i18n[uiLang].repeats, progress[en] || 0, requiredFor(en));
+    $('repeatBadge').textContent = roundIsReview ? i18n[uiLang].review
+      : fmt(i18n[uiLang].repeats, progress[en] || 0, requiredFor(en));
   }
 
   function updateSmartInfo() {
@@ -697,6 +784,9 @@
     $('lblAutoWord').textContent = t.autoWord;
     $('lblAutoExamples').textContent = t.autoExamples;
     $('lblShowExamples').textContent = t.showExamples;
+    $('lblSrs').textContent = t.srs;
+    $('btnExport').textContent = t.exportBtn;
+    $('btnImport').textContent = t.importBtn;
     $('uploadHint').textContent = t.uploadHint;
     $('btnPickFile').textContent = t.pickFile;
     $('btnResetProgress').textContent = t.reset;
@@ -723,6 +813,7 @@
     $('examplesList').classList.toggle('hidden', examplesHidden);
     $('btnToggleEx').textContent = examplesHidden ? t.showEx : t.hideEx;
     $('chkShowExamples').checked = examplesEnabled;
+    $('chkSrs').checked = srsEnabled;
     $('chkAutoSpeakExamples').disabled = !examplesEnabled;
     var smart = (mode === 'smart');
     $('selRepeats').classList.toggle('hidden', smart);
@@ -731,10 +822,12 @@
   }
 
   function saveState() {
+    if (skipSave) return;
     try {
       localStorage.setItem('wt_progress_v13', JSON.stringify(progress));
       localStorage.setItem('wt_active_v13', JSON.stringify(activeIds));
       localStorage.setItem('wt_totals_v13', JSON.stringify({ c: correctTotal, w: wrongTotal }));
+      localStorage.setItem('wt_srs_v20', JSON.stringify(srs));
       localStorage.setItem('wt_smart_v14', JSON.stringify({
         misses: misses, done: smartDone, log: answerLog, size: smartSize, since: sinceAdjust
       }));
@@ -751,6 +844,7 @@
         settingsHidden: settingsHidden,
         examplesHidden: examplesHidden,
         examplesEnabled: examplesEnabled,
+        srs: srsEnabled,
         uiLang: uiLang
       }));
     } catch (e) {}
@@ -771,6 +865,8 @@
         if (o.size) smartSize = Math.max(6, Math.min(30, o.size));
         sinceAdjust = o.since || 0;
       }
+      var sr = localStorage.getItem('wt_srs_v20');
+      if (sr) srs = JSON.parse(sr) || {};
       var tt = localStorage.getItem('wt_totals_v13');
       if (tt) {
         var tot = JSON.parse(tt) || {};
@@ -792,6 +888,7 @@
         if (typeof cfg.settingsHidden === 'boolean') settingsHidden = cfg.settingsHidden;
         if (typeof cfg.examplesHidden === 'boolean') examplesHidden = cfg.examplesHidden;
         if (typeof cfg.examplesEnabled === 'boolean') examplesEnabled = cfg.examplesEnabled;
+        if (typeof cfg.srs === 'boolean') srsEnabled = cfg.srs;
         if (cfg.uiLang && i18n[cfg.uiLang]) uiLang = cfg.uiLang;
       }
     } catch (e) {}
@@ -845,7 +942,7 @@
     }
     var inCircle = 0;
     for (var k = 0; k < activeIds.length; k++) {
-      if (!isMastered(activeIds[k])) inCircle++;
+      if (!isMastered(activeIds[k]) || isDue(activeIds[k])) inCircle++;
     }
     $('statLearned').textContent = fmt(t.learned, 0) + ': ' + mastered + ' / ' + activePool.length +
       ' · ' + t.inCircle + ': ' + inCircle;
@@ -1031,21 +1128,31 @@
     nextSent();
   }
 
-  // Підтримує «коло» слів: вивчені виходять, на їх місце входять нові.
+  // Підтримує «коло» слів: вивчені виходять, нові входять; слова, яким настав час повторення, мають пріоритет.
   function refillActive(targetLang) {
     var size = currentActiveSize();
     var byEn = {};
-    words.forEach(function(w) { if (!byEn[w.en]) byEn[w.en] = w; });
+    words.forEach(function(w) {
+      if (!byEn[w.en]) byEn[w.en] = w;
+      // слова, вивчені раніше, ставимо в розклад повторень
+      if (srsEnabled && !srs[w.en] && isMastered(w.en)) srs[w.en] = { s: 0, d: Date.now() + SRS_DAYS[0] * 864e5 };
+    });
     var seenIds = {};
     activeIds = activeIds.filter(function(en) {
       var w = byEn[en];
       if (!w || seenIds[en]) return false;
-      if (!w[targetLang] || isMastered(en)) return false;
+      if (!w[targetLang] || (isMastered(en) && !isDue(en))) return false;
       seenIds[en] = true;
       return true;
     });
-    // коло зменшилось — прибираємо слова з найменшим прогресом
-    while (activeIds.length > size) {
+    // додаємо слова для повторення (не більше 10 одночасно)
+    var dueIn = activeIds.filter(function(en) { return isDue(en); }).length;
+    for (var d = 0; d < words.length && dueIn < 10; d++) {
+      var dw = words[d];
+      if (dw[targetLang] && !seenIds[dw.en] && isDue(dw.en)) { seenIds[dw.en] = true; activeIds.unshift(dw.en); dueIn++; }
+    }
+    var limit = size + dueIn;
+    while (activeIds.length > limit) {
       var worst = 0, worstScore = Infinity;
       for (var q = 0; q < activeIds.length; q++) {
         var sc = (progress[activeIds[q]] || 0) + (misses[activeIds[q]] || 0) * 0.5;
@@ -1053,25 +1160,19 @@
       }
       activeIds.splice(worst, 1);
     }
-    if (activeIds.length >= size) return;
+    if (activeIds.length >= limit) return;
 
-    var inSet = {};
-    activeIds.forEach(function(en) { inSet[en] = true; });
-    var cands = words.filter(function(w) {
-      return w[targetLang] && !inSet[w.en] && !isMastered(w.en);
-    });
-    // перемішати (Fisher–Yates)
+    var cands = words.filter(function(w) { return w[targetLang] && !seenIds[w.en] && !isMastered(w.en); });
     for (var i = cands.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var tmp = cands[i]; cands[i] = cands[j]; cands[j] = tmp;
     }
-    // спочатку ті, що вже розпочаті
     var started = cands.filter(function(w) { return (progress[w.en] || 0) > 0; });
     var fresh = cands.filter(function(w) { return !((progress[w.en] || 0) > 0); });
     cands = started.concat(fresh);
-    for (var k = 0; k < cands.length && activeIds.length < size; k++) {
-      if (inSet[cands[k].en]) continue;
-      inSet[cands[k].en] = true;
+    for (var k = 0; k < cands.length && activeIds.length < limit; k++) {
+      if (seenIds[cands[k].en]) continue;
+      seenIds[cands[k].en] = true;
       activeIds.push(cands[k].en);
     }
   }
@@ -1110,6 +1211,7 @@
     currentWord = pickWeighted(pool);
     lastWordEn = currentWord.en;
 
+    roundIsReview = isDue(currentWord.en);
     updateBadge();
 
     $('questionWord').textContent = (dir === 'to_en') ? currentWord[targetLang] : currentWord.en;
@@ -1160,6 +1262,7 @@
       roundSolved = true;
       correctTotal++;
       var en = currentWord.en;
+      var wasDue = isDue(en);
       if (mode === 'smart') {
         // повтор зараховується лише за правильну відповідь з першої спроби
         if (!roundMistake) {
@@ -1169,6 +1272,10 @@
         }
       } else {
         progress[en] = (progress[en] || 0) + 1;
+      }
+      if (srsEnabled) {
+        if (wasDue) { if (roundMistake) relearn(en); else advanceSrs(en); }
+        else if (isMastered(en)) scheduleMastered(en);
       }
       saveState();
       updateStats();
@@ -1303,6 +1410,24 @@
     applyVisibility();
     if (currentWord) renderExamples(roundSolved);
   };
+  $('chkSrs').onchange = function() {
+    srsEnabled = $('chkSrs').checked;
+    saveState();
+    if (words.length) nextRound();
+  };
+  $('btnExport').onclick = exportProgress;
+  $('btnImport').onclick = function() { $('progressInput').click(); };
+  $('progressInput').onchange = function(e) {
+    var file = e.target.files && e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      try { importProgress(ev.target.result); }
+      catch (err) { setStatus(i18n[uiLang].importErr); }
+    };
+    reader.readAsText(file, 'UTF-8');
+    e.target.value = '';
+  };
   $('chkAutoSpeakWord').onchange = saveState;
   $('chkAutoSpeakExamples').onchange = saveState;
 
@@ -1346,6 +1471,7 @@
   $('btnResetProgress').onclick = function() {
     if (confirm(i18n[uiLang].resetConfirm)) {
       progress = {};
+      srs = {};
       activeIds = [];
       misses = {};
       smartDone = {};
