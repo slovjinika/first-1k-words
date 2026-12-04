@@ -1,8 +1,8 @@
 [
     {
         "en": "a",
-        "ua": "неозначений артикль (окремо не перекладається)",
-        "ru": "неопределенный артикль (отдельно не переводится)",
+        "ua": "неозначений артикль",
+        "ru": "неопределенный артикль",
         "example": "I have a cat. / This is a book. / She is a doctor."
     },
     {
@@ -27,7 +27,7 @@
         "en": "act",
         "ua": "діяти, поводитися, акт",
         "ru": "действовать, вести себя, акт",
-        "example": "We must act quickly. / He acts very strangely. / The play has three acts."
+        "example": "We must act quickly. / He acts very strangely. / The play has only one act."
     },
     {
         "en": "active",
@@ -39,7 +39,7 @@
         "en": "activity",
         "ua": "діяльність",
         "ru": "деятельность",
-        "example": "Reading is a good activity. / We need to plan some activities. / The city is full of activity."
+        "example": "Reading is a good activity. / We need to plan an activity. / The city is full of activity."
     },
     {
         "en": "add",
@@ -49,8 +49,8 @@
     },
     {
         "en": "afraid",
-        "ua": "наляканий (be afraid of — боятися)",
-        "ru": "испуганный (be afraid of — бояться)",
+        "ua": "наляканий",
+        "ru": "испуганный",
         "example": "I am afraid of spiders. / Don't be afraid to ask questions. / She is afraid of the dark."
     },
     {
@@ -103,8 +103,8 @@
     },
     {
         "en": "along",
-        "ua": "уздовж, разом (з)",
-        "ru": "вдоль, вместе (с)",
+        "ua": "уздовж, разом",
+        "ru": "вдоль, вместе",
         "example": "They walked along the beach. / Drive along this road. / He took the book along with him."
     },
     {
@@ -121,8 +121,8 @@
     },
     {
         "en": "am",
-        "ua": "є (форма дієслова \"бути\")",
-        "ru": "являюсь (форма глагола \"быть\")",
+        "ua": "є",
+        "ru": "являюсь",
         "example": "I am a student. / I am happy to be here. / I am from Ukraine."
     },
     {
@@ -133,8 +133,8 @@
     },
     {
         "en": "an",
-        "ua": "неозначений артикль (перед голосними)",
-        "ru": "неопределенный артикль (перед гласными)",
+        "ua": "неозначений артикль",
+        "ru": "неопределенный артикль",
         "example": "I need an apple. / He is an engineer. / She has an orange."
     },
     {
@@ -163,8 +163,8 @@
     },
     {
         "en": "any",
-        "ua": "будь-який, жодний (у запереченні), які-небудь",
-        "ru": "любой, никакой (в отрицании), какие-нибудь",
+        "ua": "будь-який, жодний, які-небудь",
+        "ru": "любой, никакой, какие-нибудь",
         "example": "Do you have any questions? / I don't have any money. / Any day is fine for me."
     },
     {
@@ -199,8 +199,8 @@
     },
     {
         "en": "are",
-        "ua": "є (форма дієслова \"бути\" для множини)",
-        "ru": "являются (форма глагола \"быть\" для множественного числа)",
+        "ua": "є",
+        "ru": "являются",
         "example": "We are friends. / They are students. / You are right."
     },
     {
@@ -211,8 +211,8 @@
     },
     {
         "en": "arm",
-        "ua": "рука (від плеча до зап'ястя)",
-        "ru": "рука (от плеча до запястья)",
+        "ua": "рука",
+        "ru": "рука",
         "example": "He broke his arm. / She has a tattoo on her arm. / He put his arm around her."
     },
     {
@@ -253,7 +253,7 @@
     },
     {
         "en": "at",
-        "ua": "в, на, біля, о (про час)",
+        "ua": "в, на, біля, о",
         "ru": "в, на, у, около",
         "example": "I am at home. / The meeting is at 2 pm. / She is good at playing the piano."
     },
@@ -339,7 +339,7 @@
         "en": "bean",
         "ua": "квасоля",
         "ru": "фасоль",
-        "example": "I like to eat beans. / This is a green bean. / We are growing beans in the garden."
+        "example": "I am eating a bean. / This is a green bean. / We are growing a bean plant in the garden."
     },
     {
         "en": "bear",
@@ -398,7 +398,7 @@
     {
         "en": "bell",
         "ua": "дзвін, дзвоник",
-        "ru": "звон, звонок (колокольчик)",
+        "ru": "звон, звонок",
         "example": "The bell rang. / He heard the school bell. / She rang the bell and waited."
     },
     {
@@ -441,7 +441,7 @@
         "en": "bird",
         "ua": "птах",
         "ru": "птица",
-        "example": "I saw a bird in the garden. / Birds are flying in the sky. / She loves to watch the birds."
+        "example": "I saw a bird in the garden. / A bird is flying in the sky. / She loves to watch the bird."
     },
     {
         "en": "birth",
@@ -483,7 +483,7 @@
         "en": "block",
         "ua": "блок, квартал, блокувати; перешкода",
         "ru": "блок, квартал, блокировать; препятствие",
-        "example": "He lives two blocks from here. / A fallen tree blocked the road. / I have a mental block today."
+        "example": "He lives one block from here. / A fallen tree blocked the road. / I have a mental block today."
     },
     {
         "en": "blood",
@@ -531,13 +531,13 @@
         "en": "bone",
         "ua": "кістка",
         "ru": "кость",
-        "example": "I broke a bone in my leg. / The dog is chewing on a bone. / She has strong bones."
+        "example": "I broke a bone in my leg. / The dog is chewing on a bone. / This bone is very strong."
     },
     {
         "en": "book",
         "ua": "книга",
         "ru": "книга",
-        "example": "I am reading a book. / She has a lot of books. / I want to buy this book."
+        "example": "I am reading a book. / She has a new book. / I want to buy this book."
     },
     {
         "en": "border",
@@ -547,8 +547,8 @@
     },
     {
         "en": "born",
-        "ua": "народжений (be born — народитися)",
-        "ru": "рожденный (be born — родиться)",
+        "ua": "народжений",
+        "ru": "рожденный",
         "example": "I was born in Kyiv. / He was born in 1980. / She was born on Christmas Day."
     },
     {
@@ -597,7 +597,7 @@
         "en": "branch",
         "ua": "гілка, філія",
         "ru": "ветка, филиал",
-        "example": "The bird is sitting on a branch. / The tree has many branches. / The bank has a branch near my house."
+        "example": "The bird is sitting on a branch. / The tree has a long branch. / The bank has a branch near my house."
     },
     {
         "en": "brave",
@@ -651,7 +651,7 @@
         "en": "brother",
         "ua": "брат",
         "ru": "брат",
-        "example": "He is my brother. / I have two brothers. / My brother is older than me."
+        "example": "He is my brother. / I have a brother. / My brother is older than me."
     },
     {
         "en": "brown",
@@ -709,8 +709,8 @@
     },
     {
         "en": "by",
-        "ua": "біля, до, ким (при пасиві)",
-        "ru": "возле, к, до, кем (в пассиве)",
+        "ua": "біля, до, ким",
+        "ru": "возле, к, до, кем",
         "example": "I live by the river. / This book was written by a famous author. / She finished the work by Friday."
     },
     {
@@ -789,7 +789,7 @@
         "en": "cat",
         "ua": "кішка",
         "ru": "кошка",
-        "example": "I have a cat. / The cat is sleeping. / She likes cats very much."
+        "example": "I have a cat. / The cat is sleeping. / She likes the cat very much."
     },
     {
         "en": "catch",
@@ -861,7 +861,7 @@
         "en": "child",
         "ua": "дитина",
         "ru": "ребенок",
-        "example": "He is a good child. / She has three children. / The child is playing in the park."
+        "example": "He is a good child. / She has a child. / The child is playing in the park."
     },
     {
         "en": "children",
@@ -873,7 +873,7 @@
         "en": "chocolate",
         "ua": "шоколад",
         "ru": "шоколад",
-        "example": "I like chocolate. / She eats chocolate every day. / He gave me a box of chocolates."
+        "example": "I like chocolate. / She eats chocolate every day. / He gave me a bar of chocolate."
     },
     {
         "en": "choice",
@@ -957,7 +957,7 @@
         "en": "cloud",
         "ua": "хмара",
         "ru": "облако",
-        "example": "There are clouds in the sky. / The sky is full of clouds. / The sun is hidden behind a cloud."
+        "example": "There is a cloud in the sky. / A dark cloud covers the sky. / The sun is hidden behind a cloud."
     },
     {
         "en": "cloudy",
@@ -981,7 +981,7 @@
         "en": "coin",
         "ua": "монета",
         "ru": "монета",
-        "example": "I found a coin on the street. / He collected coins. / She flipped a coin."
+        "example": "I found a coin on the street. / He dropped a coin. / She flipped a coin."
     },
     {
         "en": "cold",
@@ -999,7 +999,7 @@
         "en": "colour",
         "ua": "колір",
         "ru": "цвет",
-        "example": "What is your favourite colour? / The flowers are of various colours. / He painted the room in a new colour."
+        "example": "What is your favourite colour? / The flower is of a bright colour. / He painted the room in a new colour."
     },
     {
         "en": "comb",
@@ -1047,7 +1047,7 @@
         "en": "condition",
         "ua": "стан, умова",
         "ru": "состояние, условие",
-        "example": "What is the condition of the car? / He is in good condition. / The working conditions are good here."
+        "example": "What is the condition of the car? / He is in good condition. / The working condition of the machine is good."
     },
     {
         "en": "contain",
@@ -1111,15 +1111,15 @@
     },
     {
         "en": "count",
-        "ua": "рахувати; розраховувати (count on)",
-        "ru": "считать; рассчитывать (count on)",
+        "ua": "рахувати; розраховувати",
+        "ru": "считать; рассчитывать",
         "example": "Can you count to ten? / He is counting the money. / I cannot count on him."
     },
     {
         "en": "country",
         "ua": "країна; сільська місцевість",
         "ru": "страна; сельская местность",
-        "example": "Ukraine is my country. / He traveled to many countries. / She lives in the country, far from the city."
+        "example": "Ukraine is my country. / He traveled to another country. / She lives in the country, far from the city."
     },
     {
         "en": "course",
@@ -1159,7 +1159,7 @@
     },
     {
         "en": "cupboard",
-        "ua": "шафа (кухонна), буфет",
+        "ua": "шафа, буфет",
         "ru": "шкаф, буфет",
         "example": "The plates are in the cupboard. / She opened the cupboard. / He closed the cupboard."
     },
@@ -1281,7 +1281,7 @@
         "en": "direction",
         "ua": "напрям, вказівка",
         "ru": "направление, указание",
-        "example": "What direction should I go? / Follow the signs in that direction. / She gave me the correct directions."
+        "example": "What direction should I go? / Follow the signs in that direction. / She gave me the correct direction."
     },
     {
         "en": "dirty",
@@ -1297,9 +1297,9 @@
     },
     {
         "en": "dish",
-        "ua": "страва, тарілка; (мн.) посуд",
-        "ru": "блюдо, тарелка; (мн.) посуда",
-        "example": "What is your favorite dish? / I need to wash the dishes. / She created a new dish."
+        "ua": "страва, тарілка; посуд",
+        "ru": "блюдо, тарелка; посуда",
+        "example": "What is your favorite dish? / I need to wash the dish. / She created a new dish."
     },
     {
         "en": "do",
@@ -1311,7 +1311,7 @@
         "en": "dog",
         "ua": "собака",
         "ru": "собака",
-        "example": "I have a dog. / The dog is barking. / He likes dogs very much."
+        "example": "I have a dog. / The dog is barking. / He likes the dog very much."
     },
     {
         "en": "door",
@@ -1341,7 +1341,7 @@
         "en": "dream",
         "ua": "мрія, мріяти",
         "ru": "мечта, мечтать",
-        "example": "I have a dream. / I want to make my dreams come true. / She dreamt about him last night."
+        "example": "I have a dream. / I want to make my dream come true. / She dreamt about him last night."
     },
     {
         "en": "dress",
@@ -1377,7 +1377,7 @@
         "en": "duck",
         "ua": "качка",
         "ru": "утка",
-        "example": "I saw a duck in the pond. / The duck is swimming. / She fed the ducks bread."
+        "example": "I saw a duck in the pond. / The duck is swimming. / She fed the duck bread."
     },
     {
         "en": "dust",
@@ -1389,7 +1389,7 @@
         "en": "duty",
         "ua": "обов'язок, чергування",
         "ru": "обязанность, дежурство",
-        "example": "It is my duty to help others. / He performs his duties well. / He is on duty tonight."
+        "example": "It is my duty to help others. / He performs his duty well. / He is on duty tonight."
     },
     {
         "en": "each",
@@ -1455,7 +1455,7 @@
         "en": "egg",
         "ua": "яйце",
         "ru": "яйцо",
-        "example": "I want to eat an egg. / She boiled an egg. / He makes eggs for breakfast."
+        "example": "I want to eat an egg. / She boiled an egg. / He makes an egg for breakfast."
     },
     {
         "en": "eight",
@@ -1479,7 +1479,7 @@
         "en": "elephant",
         "ua": "слон",
         "ru": "слон",
-        "example": "I saw an elephant at the zoo. / The elephant is a big animal. / Elephants have very big ears."
+        "example": "I saw an elephant at the zoo. / The elephant is a big animal. / An elephant has very big ears."
     },
     {
         "en": "else",
@@ -1503,7 +1503,7 @@
         "en": "enemy",
         "ua": "ворог",
         "ru": "враг",
-        "example": "He is my enemy. / They fought against their enemies. / She defeats her enemies."
+        "example": "He is my enemy. / They fought against their enemy. / She defeats her enemy."
     },
     {
         "en": "enjoy",
@@ -1527,7 +1527,7 @@
         "en": "entrance",
         "ua": "вхід",
         "ru": "вход",
-        "example": "The entrance is on the left. / The building has two entrances. / He blocked the entrance."
+        "example": "The entrance is on the left. / The building has one entrance. / He blocked the entrance."
     },
     {
         "en": "equal",
@@ -1617,7 +1617,7 @@
         "en": "exercise",
         "ua": "вправа, займатися спортом",
         "ru": "упражнение, заниматься спортом",
-        "example": "Do your exercises. / He exercises every day. / She does not exercise very often."
+        "example": "Do your exercise. / He exercises every day. / She does not exercise very often."
     },
     {
         "en": "expect",
@@ -1647,7 +1647,7 @@
         "en": "eye",
         "ua": "око",
         "ru": "глаз",
-        "example": "He has blue eyes. / She closed her eyes. / Look me in the eye."
+        "example": "He has a black eye. / She closed one eye. / Look me in the eye."
     },
     {
         "en": "face",
@@ -1659,7 +1659,7 @@
         "en": "fact",
         "ua": "факт",
         "ru": "факт",
-        "example": "It is a fact that the Earth is round. / He told me many facts. / She is in fact very young."
+        "example": "It is a fact that the Earth is round. / He told me a fact. / She is in fact very young."
     },
     {
         "en": "fail",
@@ -1869,13 +1869,13 @@
         "en": "flower",
         "ua": "квітка",
         "ru": "цветок",
-        "example": "I love flowers. / She gave me a flower. / The garden is full of flowers."
+        "example": "I love this flower. / She gave me a flower. / The garden has a beautiful flower."
     },
     {
         "en": "fly",
         "ua": "літати, муха",
         "ru": "летать, муха",
-        "example": "Birds can fly. / I hate flies. / She flies to Kyiv every month."
+        "example": "Birds can fly. / I hate this fly. / She flies to Kyiv every month."
     },
     {
         "en": "fold",
@@ -1899,7 +1899,7 @@
         "en": "foot",
         "ua": "стопа, нога; фут",
         "ru": "стопа, нога; фут",
-        "example": "I hurt my foot. / He is six feet tall. / She walks to work on foot."
+        "example": "I hurt my foot. / The box is one foot long. / She walks to work on foot."
     },
     {
         "en": "football",
@@ -1995,7 +1995,7 @@
         "en": "friend",
         "ua": "друг",
         "ru": "друг",
-        "example": "He is my friend. / I have many friends. / She is a trusted friend."
+        "example": "He is my friend. / I have a good friend. / She is a trusted friend."
     },
     {
         "en": "friendly",
@@ -2061,7 +2061,7 @@
         "en": "game",
         "ua": "гра",
         "ru": "игра",
-        "example": "I like to play games. / What is your favorite game? / The game starts at seven."
+        "example": "I like to play a game. / What is your favorite game? / The game starts at seven."
     },
     {
         "en": "garden",
@@ -2113,8 +2113,8 @@
     },
     {
         "en": "glass",
-        "ua": "скло, склянка; (мн.) окуляри",
-        "ru": "стекло, стакан; (мн.) очки",
+        "ua": "скло, склянка; окуляри",
+        "ru": "стекло, стакан; очки",
         "example": "The window is made of glass. / I want a glass of water. / He wears glasses to read."
     },
     {
@@ -2281,8 +2281,8 @@
     },
     {
         "en": "have",
-        "ua": "мати; мусити (have to)",
-        "ru": "иметь; быть должным (have to)",
+        "ua": "мати; мусити",
+        "ru": "иметь; быть должным",
         "example": "I have a cat. / He has a car. / She has to go now."
     },
     {
@@ -2319,7 +2319,7 @@
         "en": "heaven",
         "ua": "рай, небо",
         "ru": "рай, небо",
-        "example": "It is like heaven. / He is in heaven now. / She likes to look at the heavens."
+        "example": "It is like heaven. / He is in heaven now. / She believes in heaven."
     },
     {
         "en": "heavy",
@@ -2331,7 +2331,7 @@
         "en": "height",
         "ua": "висота",
         "ru": "высота",
-        "example": "What is the height of the building? / His height is 180 centimetres. / She is afraid of heights."
+        "example": "What is the height of the building? / His height is 180 centimetres. / She is afraid of height."
     },
     {
         "en": "hello",
@@ -2349,7 +2349,7 @@
         "en": "hen",
         "ua": "курка",
         "ru": "курица",
-        "example": "The hen laid an egg. / The hen is clucking. / She has hens in her garden."
+        "example": "The hen laid an egg. / The hen is clucking. / She has a hen in her garden."
     },
     {
         "en": "her",
@@ -2365,8 +2365,8 @@
     },
     {
         "en": "hers",
-        "ua": "її (належить їй)",
-        "ru": "ее (принадлежит ей)",
+        "ua": "її",
+        "ru": "ее",
         "example": "This book is hers. / Is this pen yours or hers? / My house is bigger than hers."
     },
     {
@@ -2395,8 +2395,8 @@
     },
     {
         "en": "his",
-        "ua": "його (належить йому)",
-        "ru": "его (принадлежит ему)",
+        "ua": "його",
+        "ru": "его",
         "example": "This is his house. / His name is Taras. / The blue car is his."
     },
     {
@@ -2413,8 +2413,8 @@
     },
     {
         "en": "hold",
-        "ua": "тримати, проводити (захід)",
-        "ru": "держать, проводить (мероприятие)",
+        "ua": "тримати, проводити",
+        "ru": "держать, проводить",
         "example": "Hold my hand. / He is holding a book. / She will hold a conference."
     },
     {
@@ -2427,7 +2427,7 @@
         "en": "holiday",
         "ua": "свято, відпустка",
         "ru": "праздник, отпуск",
-        "example": "I am on holiday. / He celebrates the holidays. / She is going to Italy for the holidays."
+        "example": "I am on holiday. / He celebrates the holiday. / She is going to Italy for the holiday."
     },
     {
         "en": "home",
@@ -2529,7 +2529,7 @@
         "en": "idea",
         "ua": "ідея",
         "ru": "идея",
-        "example": "I have an idea. / That is a good idea. / She gave me some fresh ideas."
+        "example": "I have an idea. / That is a good idea. / She gave me a fresh idea."
     },
     {
         "en": "if",
@@ -2563,8 +2563,8 @@
     },
     {
         "en": "into",
-        "ua": "в, у (всередину)",
-        "ru": "в (внутрь)",
+        "ua": "в, у",
+        "ru": "в",
         "example": "He ran into the house. / She fell into the river. / I will put it into the bag."
     },
     {
@@ -2611,8 +2611,8 @@
     },
     {
         "en": "its",
-        "ua": "його (неодуш.)",
-        "ru": "его (неодуш.)",
+        "ua": "його",
+        "ru": "его",
         "example": "The dog wagged its tail. / The city is proud of its history. / The tree is famous for its beauty."
     },
     {
@@ -2691,7 +2691,7 @@
         "en": "knee",
         "ua": "коліно",
         "ru": "колено",
-        "example": "I hurt my knee. / He fell on his knees. / She has a bandage on her knee."
+        "example": "I hurt my knee. / He fell on his knee. / She has a bandage on her knee."
     },
     {
         "en": "knife",
@@ -2781,7 +2781,7 @@
         "en": "leaf",
         "ua": "листок",
         "ru": "лист, листок",
-        "example": "The leaves are falling. / This leaf is green. / He collected the leaves."
+        "example": "The leaf is falling. / This leaf is green. / He collected a leaf."
     },
     {
         "en": "learn",
@@ -2805,11 +2805,11 @@
         "en": "leg",
         "ua": "нога",
         "ru": "нога",
-        "example": "I hurt my leg. / He broke his leg. / She has long legs."
+        "example": "I hurt my leg. / He broke his leg. / She has a scar on her leg."
     },
     {
         "en": "lend",
-        "ua": "позичати (комусь)",
+        "ua": "позичати",
         "ru": "одалживать, давать взаймы",
         "example": "Can you lend me some money? / He lent me his car. / I can lend you my umbrella."
     },
@@ -2883,7 +2883,7 @@
         "en": "lip",
         "ua": "губа",
         "ru": "губа",
-        "example": "He kissed her on the lips. / She has red lipstick on her lips. / She has chapped lips."
+        "example": "He bit his lip. / She has a red mark on her lip. / She has a chapped lip."
     },
     {
         "en": "list",
@@ -2973,7 +2973,7 @@
         "en": "machine",
         "ua": "машина, механізм",
         "ru": "машина, механизм",
-        "example": "I use a washing machine. / He works with machines. / This machine makes coffee."
+        "example": "I use a washing machine. / He works with a machine. / This machine makes coffee."
     },
     {
         "en": "main",
@@ -3037,8 +3037,8 @@
     },
     {
         "en": "may",
-        "ua": "могти (можливість), травень",
-        "ru": "мочь (возможность), май",
+        "ua": "могти, травень",
+        "ru": "мочь, май",
         "example": "It may rain. / I may go to the party. / May is a warm month."
     },
     {
@@ -3051,7 +3051,7 @@
         "en": "meal",
         "ua": "прийом їжі",
         "ru": "прием пищи",
-        "example": "What is your favorite meal? / I eat three meals a day. / I like warm meals."
+        "example": "What is your favorite meal? / I eat a meal at noon. / I like a warm meal."
     },
     {
         "en": "mean",
@@ -3141,7 +3141,7 @@
         "en": "mistake",
         "ua": "помилка, помилятися",
         "ru": "ошибка, ошибаться",
-        "example": "I made a mistake. / He made a lot of mistakes. / She does not like mistakes."
+        "example": "I made a mistake. / He made a big mistake. / She does not like making a mistake."
     },
     {
         "en": "mix",
@@ -3315,12 +3315,12 @@
         "en": "neighbour",
         "ua": "сусід",
         "ru": "сосед",
-        "example": "He is my neighbour. / She is a good neighbour. / The neighbours are always friendly."
+        "example": "He is my neighbour. / She is a good neighbour. / The neighbour is always friendly."
     },
     {
         "en": "neither",
-        "ua": "жоден (з двох); ні…, ні…",
-        "ru": "ни один (из двух); ни…, ни…",
+        "ua": "жоден; ні…, ні…",
+        "ru": "ни один; ни…, ни…",
         "example": "Neither of my parents speaks English. / Neither he nor she wants to go. / She knows neither of them."
     },
     {
@@ -3447,7 +3447,7 @@
         "en": "number",
         "ua": "число, номер, кількість",
         "ru": "число, номер, количество",
-        "example": "What is your phone number? / He knows the numbers. / Write down the number of your house."
+        "example": "What is your phone number? / He knows the number. / Write down the number of your house."
     },
     {
         "en": "obey",
@@ -3549,7 +3549,7 @@
         "en": "orange",
         "ua": "помаранчевий, апельсин",
         "ru": "оранжевый, апельсин",
-        "example": "I like oranges. / The sky is orange at sunset. / She is wearing an orange skirt."
+        "example": "I like this orange. / The sky is orange at sunset. / She is wearing an orange skirt."
     },
     {
         "en": "order",
@@ -3633,7 +3633,7 @@
         "en": "parent",
         "ua": "один із батьків",
         "ru": "один из родителей",
-        "example": "My parents live in Lviv. / Every parent wants the best for the child. / They are the parents of three children."
+        "example": "My parent lives in Lviv. / Every parent wants the best for the child. / She is the parent of a child."
     },
     {
         "en": "park",
@@ -3651,18 +3651,18 @@
         "en": "partner",
         "ua": "партнер",
         "ru": "партнер",
-        "example": "He is my partner. / She wants to be a business partner. / They are partners."
+        "example": "He is my partner. / She wants to be a business partner. / She is a good partner."
     },
     {
         "en": "party",
         "ua": "вечірка",
         "ru": "вечеринка",
-        "example": "I am going to a party. / He does not like parties. / She never misses any kind of party."
+        "example": "I am going to a party. / He does not like the party. / She never misses any kind of party."
     },
     {
         "en": "pass",
-        "ua": "проходити, передавати, складати (іспит)",
-        "ru": "проходить, передавать, сдавать (экзамен)",
+        "ua": "проходити, передавати, складати",
+        "ru": "проходить, передавать, сдавать",
         "example": "He passes me in the corridor. / I need to pass the exam. / Please pass me the salt."
     },
     {
@@ -3693,13 +3693,13 @@
         "en": "pen",
         "ua": "ручка",
         "ru": "ручка",
-        "example": "I need a pen to write. / She always takes pens with her. / He wants to buy a new pen."
+        "example": "I need a pen to write. / She always takes a pen with her. / He wants to buy a new pen."
     },
     {
         "en": "pencil",
         "ua": "олівець",
         "ru": "карандаш",
-        "example": "I need a pencil to draw. / The pencil is worn out. / She only uses pencils."
+        "example": "I need a pencil to draw. / The pencil is worn out. / She only uses a pencil."
     },
     {
         "en": "people",
@@ -3747,7 +3747,7 @@
         "en": "photograph",
         "ua": "фотографія",
         "ru": "фотография",
-        "example": "I want to take a photograph. / She likes to take photographs. / It takes a long time to develop a photograph."
+        "example": "I want to take a photograph. / She likes to take a photograph. / It takes a long time to develop a photograph."
     },
     {
         "en": "piano",
@@ -3777,7 +3777,7 @@
         "en": "pig",
         "ua": "свиня",
         "ru": "свинья",
-        "example": "I saw a pig on the farm. / The pig is dirty. / Pigs are intelligent animals."
+        "example": "I saw a pig on the farm. / The pig is dirty. / A pig is an intelligent animal."
     },
     {
         "en": "pin",
@@ -3807,7 +3807,7 @@
         "en": "plant",
         "ua": "рослина, садити",
         "ru": "растение, сажать",
-        "example": "I need to water the plants. / He is planting trees. / She does not like plants at home."
+        "example": "I need to water the plant. / He is planting trees. / She does not like a plant at home."
     },
     {
         "en": "plastic",
@@ -3909,7 +3909,7 @@
         "en": "potato",
         "ua": "картопля",
         "ru": "картофель",
-        "example": "I like to eat potatoes. / He is frying potatoes. / She ordered potatoes."
+        "example": "I like to eat a potato. / He is frying a potato. / She ordered a potato."
     },
     {
         "en": "pour",
@@ -3927,7 +3927,7 @@
         "en": "present",
         "ua": "подарунок; теперішній, присутній",
         "ru": "подарок; настоящий, присутствующий",
-        "example": "I got a present for my birthday. / He is present at the meeting. / She wants some presents."
+        "example": "I got a present for my birthday. / He is present at the meeting. / She wants a present."
     },
     {
         "en": "press",
@@ -3987,19 +3987,19 @@
         "en": "problem",
         "ua": "проблема",
         "ru": "проблема",
-        "example": "I have a problem. / He has a lot of problems. / She always faces problems."
+        "example": "I have a problem. / He has a big problem. / She always faces a problem."
     },
     {
         "en": "produce",
-        "ua": "виробляти; продукти (с/г)",
-        "ru": "производить; продукты (с/х)",
+        "ua": "виробляти; продукти",
+        "ru": "производить; продукты",
         "example": "I want to produce a movie. / The company produces cars. / This farm produces fresh milk."
     },
     {
         "en": "promise",
         "ua": "обіцяти, обіцянка",
         "ru": "обещать, обещание",
-        "example": "I promise you. / He made a promise. / He keeps his promises."
+        "example": "I promise you. / He made a promise. / He keeps his promise."
     },
     {
         "en": "proper",
@@ -4077,7 +4077,7 @@
         "en": "quality",
         "ua": "якість",
         "ru": "качество",
-        "example": "I want a good quality product. / He has many good qualities. / She prefers quality to quantity."
+        "example": "I want a good quality product. / He has a good quality. / She prefers quality to quantity."
     },
     {
         "en": "quantity",
@@ -4131,7 +4131,7 @@
         "en": "rail",
         "ua": "рейка, рельс, поручень",
         "ru": "рейка, рельс, перила",
-        "example": "The train runs on the rails. / Hold the rail on the stairs. / She leaned on the rail."
+        "example": "The train runs on the rail. / Hold the rail on the stairs. / She leaned on the rail."
     },
     {
         "en": "rain",
@@ -4147,8 +4147,8 @@
     },
     {
         "en": "range",
-        "ua": "діапазон, асортимент, ланцюг (гір)",
-        "ru": "диапазон, ассортимент, цепь (гор)",
+        "ua": "діапазон, асортимент, гірський ланцюг",
+        "ru": "диапазон, ассортимент, горная цепь",
         "example": "What is the range of prices? / The shop has a wide range of products. / The mountain range is covered with snow."
     },
     {
@@ -4287,13 +4287,13 @@
         "en": "relation",
         "ua": "відносини, зв'язок",
         "ru": "отношения, связь",
-        "example": "What is your relation to him? / Relations between the two countries are good. / There is a relation between them."
+        "example": "What is your relation to him? / The relation between the two countries is good. / There is a relation between them."
     },
     {
         "en": "relative",
         "ua": "родич",
         "ru": "родственник",
-        "example": "He is my relative. / We visit our relatives at Christmas. / She never really likes to talk about her relatives."
+        "example": "He is my relative. / We visit our relative at Christmas. / She never really likes to talk about her relative."
     },
     {
         "en": "release",
@@ -4425,7 +4425,7 @@
         "en": "result",
         "ua": "результат",
         "ru": "результат",
-        "example": "What is the result? / She got good results in the exam. / The result of the match was 2:1."
+        "example": "What is the result? / She got a good result in the exam. / The result of the match was 2:1."
     },
     {
         "en": "return",
@@ -4437,7 +4437,7 @@
         "en": "review",
         "ua": "переглядати, огляд, відгук",
         "ru": "пересматривать, обзор, отзыв",
-        "example": "I want to review the document. / He read a review of the hotel before booking. / The film got good reviews."
+        "example": "I want to review the document. / He read a review of the hotel before booking. / The film got a good review."
     },
     {
         "en": "reward",
@@ -4453,8 +4453,8 @@
     },
     {
         "en": "ride",
-        "ua": "їздити (верхи, на велосипеді); поїздка",
-        "ru": "ездить (верхом, на велосипеде); поездка",
+        "ua": "їздити; поїздка",
+        "ru": "ездить; поездка",
         "example": "I want to ride a bike. / She rode a bike. / He offers us a ride to our home."
     },
     {
@@ -4521,7 +4521,7 @@
         "en": "root",
         "ua": "корінь",
         "ru": "корень",
-        "example": "I am at the root of the problem. / He digs out the root of this problem. / The tree has deep roots."
+        "example": "I am at the root of the problem. / He digs out the root of this problem. / The tree has a deep root."
     },
     {
         "en": "rope",
@@ -4533,7 +4533,7 @@
         "en": "rose",
         "ua": "троянда",
         "ru": "роза",
-        "example": "I want a rose. / He gave me a rose. / She loves roses."
+        "example": "I want a rose. / He gave me a rose. / She loves this rose."
     },
     {
         "en": "rough",
@@ -4551,7 +4551,7 @@
         "en": "route",
         "ua": "маршрут",
         "ru": "маршрут",
-        "example": "I want to find a route. / He knows all the routes. / We took the shortest route."
+        "example": "I want to find a route. / He knows the route. / We took the shortest route."
     },
     {
         "en": "row",
@@ -4587,7 +4587,7 @@
         "en": "rule",
         "ua": "правило, правління",
         "ru": "правило, правление",
-        "example": "What is the rule? / He wants to rule the world. / She loves to make some rules."
+        "example": "What is the rule? / He wants to rule the world. / She loves to make a rule."
     },
     {
         "en": "ruler",
@@ -4623,7 +4623,7 @@
         "en": "sail",
         "ua": "плавати під вітрилом, вітрило",
         "ru": "плавать под парусом, парус",
-        "example": "I want to sail the sea. / The ship has sails. / She is sailing in the wind."
+        "example": "I want to sail the sea. / The ship has a sail. / She is sailing in the wind."
     },
     {
         "en": "salt",
@@ -4681,8 +4681,8 @@
     },
     {
         "en": "scene",
-        "ua": "сцена, місце (події)",
-        "ru": "сцена, место (события)",
+        "ua": "сцена, місце",
+        "ru": "сцена, место",
         "example": "What is your favorite scene? / The police arrived at the scene. / The last scene made me cry."
     },
     {
@@ -4735,8 +4735,8 @@
     },
     {
         "en": "seat",
-        "ua": "місце (для сидіння); садовити",
-        "ru": "место (для сидения); усаживать",
+        "ua": "місце; садовити",
+        "ru": "место; усаживать",
         "example": "I want a seat. / He says to take a seat and listen up. / She gave her seat to an old man."
     },
     {
@@ -4761,7 +4761,7 @@
         "en": "seed",
         "ua": "насіння",
         "ru": "семя",
-        "example": "I plant the seeds. / They took all kinds of seeds. / She bought tomato seeds."
+        "example": "I plant the seed. / They took a seed. / She bought a tomato seed."
     },
     {
         "en": "seem",
@@ -4813,8 +4813,8 @@
     },
     {
         "en": "serve",
-        "ua": "служити, подавати (їжу)",
-        "ru": "служить, подавать (еду)",
+        "ua": "служити, подавати",
+        "ru": "служить, подавать",
         "example": "I want to serve my country. / She served as a soldier. / The waiter serves the soup."
     },
     {
@@ -4825,8 +4825,8 @@
     },
     {
         "en": "set",
-        "ua": "набір, встановлювати, накривати (на стіл)",
-        "ru": "набор, устанавливать, накрывать (на стол)",
+        "ua": "набір, встановлювати, накривати",
+        "ru": "набор, устанавливать, накрывать",
         "example": "I have a set of knives. / He set a trap for the mouse. / She sets a good example."
     },
     {
@@ -4861,8 +4861,8 @@
     },
     {
         "en": "shade",
-        "ua": "тінь (від сонця), відтінок",
-        "ru": "тень (от солнца), оттенок",
+        "ua": "тінь, відтінок",
+        "ru": "тень, оттенок",
         "example": "I sit in the shade. / He tries to hide in the shade. / She wants shade instead of the sun."
     },
     {
@@ -4879,8 +4879,8 @@
     },
     {
         "en": "shall",
-        "ua": "допоміжне дієслово: буду; чи слід (у пропозиції)",
-        "ru": "вспомогательный глагол: буду; следует ли (в предложении)",
+        "ua": "допоміжне дієслово: буду; чи слід",
+        "ru": "вспомогательный глагол: буду; следует ли",
         "example": "Shall we go? / I shall be there at six. / Shall I open the window?"
     },
     {
@@ -4891,8 +4891,8 @@
     },
     {
         "en": "shame",
-        "ua": "сором; шкода (What a shame!)",
-        "ru": "стыд; жаль (What a shame!)",
+        "ua": "сором; шкода",
+        "ru": "стыд; жаль",
         "example": "I feel shame. / He has no shame. / It's a shame you can't come."
     },
     {
@@ -4917,13 +4917,13 @@
         "en": "sheep",
         "ua": "вівця",
         "ru": "овца",
-        "example": "I see a sheep on the farm. / He counts sheep when he can't sleep. / The sheep are in the field."
+        "example": "I see a sheep on the farm. / He counts sheep when he can't sleep. / The sheep is in the field."
     },
     {
         "en": "sheet",
         "ua": "простирадло, аркуш",
         "ru": "простыня, лист",
-        "example": "I need a sheet to cover the bed. / She wrote the answer on a sheet of paper. / Change the sheets once a week."
+        "example": "I need a sheet to cover the bed. / She wrote the answer on a sheet of paper. / Change the sheet once a week."
     },
     {
         "en": "shelf",
@@ -4951,20 +4951,20 @@
     },
     {
         "en": "shoe",
-        "ua": "черевик, туфля (shoes — взуття)",
-        "ru": "ботинок, туфля (shoes — обувь)",
-        "example": "I wear shoes. / She needs to buy new shoes. / These shoes are too tight."
+        "ua": "черевик, туфля",
+        "ru": "ботинок, туфля",
+        "example": "I lost a shoe. / She needs to buy a new shoe. / This shoe is too tight."
     },
     {
         "en": "shoot",
-        "ua": "стріляти; знімати (фільм)",
-        "ru": "стрелять; снимать (фильм)",
+        "ua": "стріляти; знімати",
+        "ru": "стрелять; снимать",
         "example": "The soldiers shoot at the target. / He shot an arrow. / They are shooting a film in Kyiv."
     },
     {
         "en": "shop",
-        "ua": "магазин; купувати (shop for)",
-        "ru": "магазин; покупать (shop for)",
+        "ua": "магазин; купувати",
+        "ru": "магазин; покупать",
         "example": "I go to the shop. / She works in a shop. / We shop for food every Saturday."
     },
     {
@@ -4981,15 +4981,15 @@
     },
     {
         "en": "should",
-        "ua": "слід, повинен (порада)",
-        "ru": "следует, должен (совет)",
+        "ua": "слід, повинен",
+        "ru": "следует, должен",
         "example": "I should go. / You should see a doctor. / He shouldn't be late."
     },
     {
         "en": "shoulder",
         "ua": "плече",
         "ru": "плечо",
-        "example": "I rest my head on his shoulder. / He has a bag on his shoulder. / She shrugged her shoulders."
+        "example": "I rest my head on his shoulder. / He has a bag on his shoulder. / She shrugged her shoulder."
     },
     {
         "en": "shout",
@@ -5005,15 +5005,15 @@
     },
     {
         "en": "sick",
-        "ua": "хворий; змучений (sick of)",
-        "ru": "больной; уставший (sick of)",
+        "ua": "хворий; змучений",
+        "ru": "больной; уставший",
         "example": "I am sick today. / She feels sick after the trip. / I am sick of this noise."
     },
     {
         "en": "side",
         "ua": "сторона",
         "ru": "сторона",
-        "example": "I stand on the side. / The shop is on the other side of the street. / Let's hear both sides of the story."
+        "example": "I stand on the side. / The shop is on the other side of the street. / Let's hear the other side of the story."
     },
     {
         "en": "sigh",
@@ -5065,8 +5065,8 @@
     },
     {
         "en": "since",
-        "ua": "з (часу), відтоді як; оскільки",
-        "ru": "с (времени), с тех пор как; поскольку",
+        "ua": "з, відтоді як; оскільки",
+        "ru": "с, с тех пор как; поскольку",
         "example": "I haven't seen you since yesterday. / Since you said so, I will go. / She has lived here since 2010."
     },
     {
@@ -5133,7 +5133,7 @@
         "en": "slide",
         "ua": "ковзати, гірка, слайд",
         "ru": "скользить, горка, слайд",
-        "example": "I slide on the ice. / She goes down the slide. / The teacher showed ten slides."
+        "example": "I slide on the ice. / She goes down the slide. / The teacher showed a slide."
     },
     {
         "en": "slow",
@@ -5199,7 +5199,7 @@
         "en": "sock",
         "ua": "шкарпетка",
         "ru": "носок",
-        "example": "I wear socks. / He is wearing warm socks. / I lost one sock."
+        "example": "I put on a sock. / He is wearing a warm sock. / I lost one sock."
     },
     {
         "en": "soft",
@@ -5217,7 +5217,7 @@
         "en": "soldier",
         "ua": "солдат",
         "ru": "солдат",
-        "example": "He is a soldier. / The soldier protects his country. / The soldiers marched through the town."
+        "example": "He is a soldier. / The soldier protects his country. / The soldier marched through the town."
     },
     {
         "en": "some",
@@ -5263,8 +5263,8 @@
     },
     {
         "en": "sore",
-        "ua": "болючий, хворий (про місце)",
-        "ru": "болезненный, больной (о месте)",
+        "ua": "болючий, хворий",
+        "ru": "болезненный, больной",
         "example": "I have a sore throat. / My legs are sore after the run. / His back is sore from work."
     },
     {
@@ -5335,8 +5335,8 @@
     },
     {
         "en": "spend",
-        "ua": "витрачати, проводити (час)",
-        "ru": "тратить, проводить (время)",
+        "ua": "витрачати, проводити",
+        "ru": "тратить, проводить",
         "example": "I want to spend money. / She spends a lot of time at work. / He spent the weekend at home."
     },
     {
@@ -5349,7 +5349,7 @@
         "en": "sport",
         "ua": "спорт",
         "ru": "спорт",
-        "example": "I like sports. / Football is a popular sport. / He plays a sport every day."
+        "example": "I like this sport. / Football is a popular sport. / He plays a sport every day."
     },
     {
         "en": "spot",
@@ -5385,7 +5385,7 @@
         "en": "stamp",
         "ua": "марка; штамп; ставити штамп",
         "ru": "марка; штамп; ставить штамп",
-        "example": "I put a stamp on the letter. / He collects old stamps. / The officer put a stamp in my passport."
+        "example": "I put a stamp on the letter. / He keeps an old stamp. / The officer put a stamp in my passport."
     },
     {
         "en": "stand",
@@ -5527,9 +5527,9 @@
     },
     {
         "en": "string",
-        "ua": "мотузка, нитка, струна; рядок (текст)",
-        "ru": "веревка, нить, струна; строка (текст)",
-        "example": "I tie the string. / The guitar has six strings. / Enter a string of text."
+        "ua": "мотузка, нитка, струна; рядок",
+        "ru": "веревка, нить, струна; строка",
+        "example": "I tie the string. / The guitar has a broken string. / Enter a string of text."
     },
     {
         "en": "strong",
@@ -5624,7 +5624,7 @@
     {
         "en": "suit",
         "ua": "костюм; личити, підходити",
-        "ru": "костюм; идти (к лицу), подходить",
+        "ru": "костюм; быть к лицу, подходить",
         "example": "I wear a suit to work. / This colour suits you. / Does Friday suit you?"
     },
     {
@@ -5643,13 +5643,13 @@
         "en": "Sunday",
         "ua": "неділя",
         "ru": "воскресенье",
-        "example": "I rest on Sunday. / We have a family dinner on Sundays. / He has to study every Sunday."
+        "example": "I rest on Sunday. / We have a family dinner on Sunday. / He has to study every Sunday."
     },
     {
         "en": "supply",
         "ua": "постачати; запас, постачання",
         "ru": "поставлять; запас, поставка",
-        "example": "I want to supply you with water. / The shop has a good supply of food. / We ran out of supplies."
+        "example": "I want to supply you with water. / The shop has a good supply of food. / We ran out of food supply."
     },
     {
         "en": "support",
@@ -5757,7 +5757,7 @@
         "en": "task",
         "ua": "завдання",
         "ru": "задача",
-        "example": "What is the task? / The task is very difficult. / She completed all the tasks."
+        "example": "What is the task? / The task is very difficult. / She completed the task."
     },
     {
         "en": "taste",
@@ -5863,14 +5863,14 @@
     },
     {
         "en": "that",
-        "ua": "той, те; що (сполучник)",
-        "ru": "тот, то; что (союз)",
+        "ua": "той, те; що",
+        "ru": "тот, то; что",
         "example": "That is my car. / I know that he is right. / The book that you gave me is great."
     },
     {
         "en": "the",
-        "ua": "означений артикль (окремо не перекладається)",
-        "ru": "определенный артикль (отдельно не переводится)",
+        "ua": "означений артикль",
+        "ru": "определенный артикль",
         "example": "The cat is black. / The sun rises in the east. / I read the book you gave me."
     },
     {
@@ -5893,8 +5893,8 @@
     },
     {
         "en": "there",
-        "ua": "там; (there is — є, існує)",
-        "ru": "там; (there is — есть, существует)",
+        "ua": "там",
+        "ru": "там",
         "example": "I want to go there. / There is a book on the table. / She will always be there for you."
     },
     {
@@ -5931,7 +5931,7 @@
         "en": "thing",
         "ua": "річ",
         "ru": "вещь",
-        "example": "What is this thing? / I have a lot of things to do. / The most important thing is health."
+        "example": "What is this thing? / I have one thing to do. / The most important thing is health."
     },
     {
         "en": "think",
@@ -5965,8 +5965,8 @@
     },
     {
         "en": "thought",
-        "ua": "думка; подумав (мин. від think)",
-        "ru": "мысль; подумал (прош. от think)",
+        "ua": "думка; подумав",
+        "ru": "мысль; подумал",
         "example": "What is your thought? / I had a strange thought. / He thought about it for an hour."
     },
     {
@@ -6057,7 +6057,7 @@
         "en": "tip",
         "ua": "кінчик; чайові; порада",
         "ru": "кончик; чаевые; совет",
-        "example": "The tip of the pencil is broken. / The waiter got a good tip. / She gave me useful tips."
+        "example": "The tip of the pencil is broken. / The waiter got a good tip. / She gave me a useful tip."
     },
     {
         "en": "tire",
@@ -6079,8 +6079,8 @@
     },
     {
         "en": "to",
-        "ua": "до, в; (частка інфінітива)",
-        "ru": "к, в; (частица инфинитива)",
+        "ua": "до, в",
+        "ru": "к, в",
         "example": "I go to school. / I want to learn English. / She gives a gift to him."
     },
     {
@@ -6117,13 +6117,13 @@
         "en": "tool",
         "ua": "інструмент",
         "ru": "инструмент",
-        "example": "I need a tool. / He has a box of tools. / The internet is a useful tool."
+        "example": "I need a tool. / He has a new tool. / The internet is a useful tool."
     },
     {
         "en": "tooth",
         "ua": "зуб",
         "ru": "зуб",
-        "example": "I have a bad tooth. / The baby has a new tooth. / She brushes her teeth twice a day."
+        "example": "I have a bad tooth. / The baby has a new tooth. / The dentist pulled her tooth."
     },
     {
         "en": "top",
@@ -6183,7 +6183,7 @@
         "en": "toy",
         "ua": "іграшка",
         "ru": "игрушка",
-        "example": "I play with a toy. / She has an old toy. / The children are playing with toys."
+        "example": "I play with a toy. / She has an old toy. / The child is playing with a toy."
     },
     {
         "en": "track",
@@ -6459,7 +6459,7 @@
         "en": "vegetable",
         "ua": "овоч",
         "ru": "овощ",
-        "example": "I eat vegetables. / Carrot is a vegetable. / She cooked a vegetable soup."
+        "example": "I eat a vegetable every day. / Carrot is a vegetable. / She cooked a vegetable soup."
     },
     {
         "en": "vehicle",
@@ -6477,7 +6477,7 @@
         "en": "victim",
         "ua": "жертва",
         "ru": "жертва",
-        "example": "The victim was taken to the hospital. / She was a victim of fraud. / The police help the victims of the flood."
+        "example": "The victim was taken to the hospital. / She was a victim of fraud. / The police help the victim of the flood."
     },
     {
         "en": "victory",
@@ -6597,7 +6597,7 @@
         "en": "wave",
         "ua": "хвиля, махати",
         "ru": "волна, махать",
-        "example": "I see a wave. / She loves the ocean waves. / He waved goodbye."
+        "example": "I see a wave. / She loves the ocean wave. / He waved goodbye."
     },
     {
         "en": "way",
@@ -6645,7 +6645,7 @@
         "en": "Wednesday",
         "ua": "середа",
         "ru": "среда",
-        "example": "It is Wednesday. / She is away on Wednesdays. / The meeting is on Wednesday."
+        "example": "It is Wednesday. / She is away on Wednesday. / The meeting is on Wednesday."
     },
     {
         "en": "week",
@@ -6667,8 +6667,8 @@
     },
     {
         "en": "welcome",
-        "ua": "ласкаво просимо; будь ласка (у відповідь на подяку)",
-        "ru": "добро пожаловать; пожалуйста (в ответ на благодарность)",
+        "ua": "ласкаво просимо; будь ласка",
+        "ru": "добро пожаловать; пожалуйста",
         "example": "Welcome! / You are welcome here. / Thank you! — You are welcome."
     },
     {
@@ -6679,14 +6679,14 @@
     },
     {
         "en": "went",
-        "ua": "пішов, ходив (мин. від go)",
-        "ru": "пошел, ходил (прош. от go)",
+        "ua": "пішов, ходив",
+        "ru": "пошел, ходил",
         "example": "I went home. / She went to the market. / We went to the cinema yesterday."
     },
     {
         "en": "were",
-        "ua": "були (мин. від be)",
-        "ru": "были (прош. от be)",
+        "ua": "були",
+        "ru": "были",
         "example": "We were there. / They were tired. / You were right."
     },
     {
@@ -6705,7 +6705,7 @@
         "en": "wheel",
         "ua": "колесо, кермо",
         "ru": "колесо, руль",
-        "example": "I see a wheel. / The car has four wheels. / She sat behind the wheel."
+        "example": "I see a wheel. / The car has a spare wheel. / She sat behind the wheel."
     },
     {
         "en": "when",
@@ -6825,7 +6825,7 @@
         "en": "wing",
         "ua": "крило",
         "ru": "крыло",
-        "example": "I see a wing. / The bird has broken its wing. / The plane has two wings."
+        "example": "I see a wing. / The bird has broken its wing. / The plane has a big wing."
     },
     {
         "en": "winter",
@@ -6873,7 +6873,7 @@
         "en": "woman",
         "ua": "жінка",
         "ru": "женщина",
-        "example": "She is a woman. / The woman is waiting for the bus. / Women live longer than men."
+        "example": "She is a woman. / The woman is waiting for the bus. / A woman lives longer than a man."
     },
     {
         "en": "wonder",
@@ -6889,8 +6889,8 @@
     },
     {
         "en": "wood",
-        "ua": "деревина, дрова; ліс (невеликий)",
-        "ru": "древесина, дрова; лес (небольшой)",
+        "ua": "деревина, дрова; ліс",
+        "ru": "древесина, дрова; лес",
         "example": "I chop wood. / The table is made of wood. / We walked in the wood."
     },
     {
@@ -6961,15 +6961,15 @@
     },
     {
         "en": "yard",
-        "ua": "двір; ярд (одиниця довжини)",
-        "ru": "двор; ярд (единица длины)",
+        "ua": "двір; ярд",
+        "ru": "двор; ярд",
         "example": "I am in the yard. / The children play in the yard. / One yard is about 91 centimetres."
     },
     {
         "en": "year",
         "ua": "рік",
         "ru": "год",
-        "example": "What year is it? / She is twenty years old. / Last year we went to Poland."
+        "example": "What year is it? / She is one year old. / Last year we went to Poland."
     },
     {
         "en": "yellow",
