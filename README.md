@@ -3,8 +3,6 @@
 
 A lightweight, open-source vocabulary trainer that lives in **a single HTML file**. No build step, no dependencies, no accounts, no tracking. Load a word list and lrn quizzes you with multiple-choice and typed answers, reads words and example sentences aloud, schedules reviews over time, rewards your progress with XP and levels, and adapts its difficulty to how well you are doing.
 
-![First 1K Words](img/screen.jpg)
-
 It was built with Android in mind (open it in Chrome and add it to your home screen), but it works in any modern browser.
 
 ## Features
@@ -114,8 +112,8 @@ After each answer a small badge shows the breakdown, for example `+23 XP ⌨️�
 
 **Overall or daily XP.** A setting in the settings panel chooses what the XP bar shows. lrn always keeps both counters, and the choice never changes how much XP you earn.
 
-- **XP: overall** (default). The ⭐ level and bar come from your lifetime XP. Below the bar, a line shows today's XP.
-- **XP: daily.** The 📅 level and bar come from the XP earned today and start from zero every day. Below the bar, a line shows your lifetime total.
+- **XP: overall** (default). The ⭐ level and bar come from your lifetime XP. Below the bar, a line shows today's XP and the 📅 level it corresponds to.
+- **XP: daily.** The 📅 level and bar come from the XP earned today and start from zero every day. Below the bar, a line shows your lifetime XP total and its ⭐ level.
 
 A new day starts at local midnight. lrn notices it at startup, once a minute while the page is open, and when you return to the tab. Your total XP is not affected. The 🔥 streak is not reset at midnight.
 
@@ -152,7 +150,7 @@ The network requests lrn can make are:
 
 None of them carries your progress, XP or dictionary. Choose a **Browser / WebSpeech** engine to avoid the online text-to-speech ones. Clearing the site data in your browser erases your progress, so use **Export progress** for backups.
 
-The export file is a JSON object with `"app": "lrn"` and a `data` section holding the keys above, except that the saved dictionary is included only if you uploaded one. Importing replaces your current data after a confirmation and reloads the page. Files exported before XP was added still import: they simply do not contain XP, so your current XP stays as it is, and files without the daily counter start today's XP from zero.
+The export file is a JSON object with `"app": "lrn"` and a `data` section holding the keys above, except that the saved dictionary is included only if you uploaded one. Importing replaces your current data after a confirmation and reloads the page. The confirmation dialog shows the level and XP stored in the file, or says that the file contains no XP. Files exported before XP was added still import: they simply do not contain XP, so your current XP stays as it is, and files without the daily counter start today's XP from zero. A file saved in daily mode and imported on a later day opens with an empty 📅 bar, because the day has changed; the lifetime XP and its level are still shown below the bar.
 
 ## Interface languages
 

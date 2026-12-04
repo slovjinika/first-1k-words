@@ -607,7 +607,8 @@
       xpModeTotal: 'XP: загальний',
       xpModeDaily: 'XP: денний (скидання щодня)',
       xpSubTotal: 'Усього: {n} XP',
-      xpSubToday: 'Сьогодні: {n} XP'
+      xpSubToday: 'Сьогодні: {n} XP',
+      importNoXp: 'У файлі немає XP (експортовано старою версією): поточні XP не зміняться.'
     },
     en: {
       title: 'Word Trainer',
@@ -658,7 +659,8 @@
       xpModeTotal: 'XP: overall',
       xpModeDaily: 'XP: daily (resets each day)',
       xpSubTotal: 'Total: {n} XP',
-      xpSubToday: 'Today: {n} XP'
+      xpSubToday: 'Today: {n} XP',
+      importNoXp: 'This file has no XP (exported by an older version): your current XP will stay as it is.'
     }
   };
 
@@ -721,7 +723,8 @@
     xpModeTotal: { ru:'XP: общий', pl:'XP: ogólny', de:'XP: gesamt', es:'XP: total', fr:'XP : total', it:'XP: totale', pt:'XP: total', tr:'XP: toplam' },
     xpModeDaily: { ru:'XP: дневной (сброс каждый день)', pl:'XP: dzienny (reset codziennie)', de:'XP: täglich (Reset jeden Tag)', es:'XP: diario (se reinicia cada día)', fr:'XP : quotidien (remise à zéro chaque jour)', it:'XP: giornaliero (azzeramento ogni giorno)', pt:'XP: diário (zera todo dia)', tr:'XP: günlük (her gün sıfırlanır)' },
     xpSubTotal: { ru:'Всего: {n} XP', pl:'Łącznie: {n} XP', de:'Gesamt: {n} XP', es:'Total: {n} XP', fr:'Total : {n} XP', it:'Totale: {n} XP', pt:'Total: {n} XP', tr:'Toplam: {n} XP' },
-    xpSubToday: { ru:'Сегодня: {n} XP', pl:'Dziś: {n} XP', de:'Heute: {n} XP', es:'Hoy: {n} XP', fr:'Aujourd’hui : {n} XP', it:'Oggi: {n} XP', pt:'Hoje: {n} XP', tr:'Bugün: {n} XP' }
+    xpSubToday: { ru:'Сегодня: {n} XP', pl:'Dziś: {n} XP', de:'Heute: {n} XP', es:'Hoy: {n} XP', fr:'Aujourd’hui : {n} XP', it:'Oggi: {n} XP', pt:'Hoje: {n} XP', tr:'Bugün: {n} XP' },
+    importNoXp: { ru:'В файле нет XP (экспорт старой версией): текущие XP не изменятся.' }
   };
   Object.keys(NEW_STRINGS).forEach(function(key) {
     Object.keys(NEW_STRINGS[key]).forEach(function(code) { if (i18n[code]) i18n[code][key] = NEW_STRINGS[key][code]; });
@@ -849,7 +852,12 @@
   function importProgress(text) {
     var obj = JSON.parse(text.replace(/^\uFEFF/, ''));
     if (!obj || obj.app !== 'lrn' || !obj.data) throw new Error('bad file');
-    if (!confirm(i18n[uiLang].importConfirm)) return;
+    var t = i18n[uiLang];
+    var fx = obj.data.wt_xp_v21;
+    var note = (fx && typeof fx.xp === 'number')
+      ? '⭐ ' + t.level.split('{n}').join(levelInfo(Math.max(0, fx.xp | 0)).level) + ' · ' + Math.max(0, fx.xp | 0) + ' XP'
+      : t.importNoXp;
+    if (!confirm(t.importConfirm + '\n\n' + note)) return;
     skipSave = true;
     IO_KEYS.forEach(function(k) { if (obj.data[k] !== undefined) localStorage.setItem(k, JSON.stringify(obj.data[k])); });
     setStatus(i18n[uiLang].importOk);
@@ -921,7 +929,9 @@
     lastXpPct = pct;
     $('xpTrack').setAttribute('aria-valuenow', pct);
     $('xpCombo').textContent = streak >= 2 ? '🔥 ' + streak : '';
-    $('xpSub').textContent = (daily ? t.xpSubTotal : t.xpSubToday).split('{n}').join(daily ? xp : dayXp);
+    var otherXp = daily ? xp : dayXp;
+    $('xpSub').textContent = (daily ? t.xpSubTotal : t.xpSubToday).split('{n}').join(otherXp) +
+      ' · ' + (daily ? '⭐ ' : '📅 ') + levelInfo(otherXp).level;
     $('xpBox').title = t.xpHelp;
   }
 
