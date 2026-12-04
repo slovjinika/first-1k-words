@@ -1,7 +1,9 @@
 
 # First 1K Words
 
-A lightweight, open-source vocabulary trainer that lives in **a single HTML file**. No build step, no dependencies, no accounts, no tracking. Load a word list and lrn quizzes you with multiple-choice and typed answers, reads words and example sentences aloud, schedules reviews over time, rewards your progress with XP and levels, and adapts its difficulty to how well you are doing.
+A lightweight, open-source vocabulary trainer in a single HTML file—with no build step, dependencies, accounts, or tracking. Load a word list, and the app will quiz you with multiple-choice and typed answers, read words and example sentences aloud, schedule spaced reviews, reward progress with XP and levels, and adapt its difficulty to your performance.
+
+![First 1K Words](img/screen.jpg)
 
 It was built with Android in mind (open it in Chrome and add it to your home screen), but it works in any modern browser.
 
