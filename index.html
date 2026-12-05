@@ -432,6 +432,10 @@
       <span id="lblShowExamples">Show examples block</span>
     </label>
     <label>
+      <input type="checkbox" id="chkShowOptions" checked>
+      <span id="lblShowOptions">Show suggested words block</span>
+    </label>
+    <label>
       <input type="checkbox" id="chkSrs" checked>
       <span id="lblSrs">Spaced repetition</span>
     </label>
@@ -526,6 +530,7 @@
   var skipSave = false;         // блокує збереження під час імпорту
   var SRS_DAYS = [1, 3, 7, 14, 30, 60, 120];   // інтервали повторення, днів
   var IO_KEYS = ['wt_dict_v13', 'wt_progress_v13', 'wt_active_v13', 'wt_smart_v14', 'wt_totals_v13', 'wt_settings_v13', 'wt_srs_v20', 'wt_xp_v21'];
+  var optionsEnabled = true;    // false = блок запропонованих слів (кнопки з варіантами) прихований
   var examplesEnabled = true;   // false = блок прикладів повністю вимкнено
   var savedTarget = null;
   var uiManual = false;       // мову інтерфейсу вибрав користувач (інакше — мова системи)
@@ -572,6 +577,7 @@
       learned: 'Вивчено',
       inCircle: 'У колі',
       showExamples: 'Показувати блок прикладів',
+      showOptions: 'Показувати блок запропонованих слів',
       srs: 'Інтервальне повторення (повторювати вивчені слова)',
       autoNext: 'Автоперехід після відповіді',
       srcFolder: 'Словник: папка (vocabulary)',
@@ -624,6 +630,7 @@
       learned: 'Mastered',
       inCircle: 'In rotation',
       showExamples: 'Show examples block',
+      showOptions: 'Show suggested words block',
       srs: 'Spaced repetition (review learned words)',
       autoNext: 'Auto-advance after answer',
       srcFolder: 'Dictionary: folder (vocabulary)',
@@ -785,6 +792,16 @@
   addExtra('ja', 'ABC', ['間隔反復（習得した単語を復習）', '回答後に自動で次へ', '辞書：フォルダ (vocabulary)', '辞書：マイファイル（保存済み）', 'フォルダに辞書ファイルが見つかりません', '🔁 復習', '📤 進捗をエクスポート', '📥 進捗をインポート', '進捗をインポートしました', 'インポート失敗：有効な lrn ファイルではありません', '現在の進捗をインポートしたファイルで置き換えますか？', 'TTS：自動（ブラウザ＋オンライン）', 'XP：一発正解で +10 · 🔥 連続正解で倍率が最大 ×2 · ⌨️ 手入力 ×2 · 💪 難単語ボーナス · 🔁 復習ボーナス · 🎓 単語習得で +25', 'ファイルに XP がありません（旧バージョンで出力）：現在の XP は変わりません。', 'XP：累計', 'XP：日別（毎日リセット）', '累計：{n} XP', '今日：{n} XP']);
   addExtra('ko', 'ABC', ['간격 반복 (외운 단어 복습)', '답 후 자동으로 다음으로', '사전: 폴더 (vocabulary)', '사전: 내 파일 (저장됨)', '폴더에서 사전 파일을 찾을 수 없습니다', '🔁 복습', '📤 진행 상황 내보내기', '📥 진행 상황 가져오기', '진행 상황을 가져왔습니다', '가져오기 실패: 올바른 lrn 파일이 아닙니다', '현재 진행 상황을 가져온 파일로 바꿀까요?', 'TTS: 자동 (브라우저 + 온라인)', 'XP: 첫 시도 정답 +10 · 🔥 연속 정답 시 배수 최대 ×2 · ⌨️ 직접 입력 ×2 · 💪 어려운 단어 보너스 · 🔁 복습 보너스 · 🎓 단어 암기 시 +25', '파일에 XP가 없습니다(이전 버전에서 내보냄): 현재 XP는 바뀌지 않습니다.', 'XP: 전체', 'XP: 일일 (매일 초기화)', '전체: {n} XP', '오늘: {n} XP']);
   addExtra('ar', 'ABC', ['التكرار المتباعد (مراجعة الكلمات المحفوظة)', 'الانتقال التلقائي بعد الإجابة', 'القاموس: مجلد (vocabulary)', 'القاموس: ملفي (محفوظ)', 'لم يتم العثور على ملف القاموس في المجلد', '🔁 مراجعة', '📤 تصدير التقدم', '📥 استيراد التقدم', 'تم استيراد التقدم', 'فشل الاستيراد: ملف lrn غير صالح', 'استبدال التقدم الحالي بالملف المستورد؟', 'TTS: تلقائي (المتصفح + عبر الإنترنت)', 'XP: +10 للإجابة الصحيحة من المحاولة الأولى · 🔥 السلسلة ترفع المضاعف حتى ×2 · ⌨️ الإجابة المكتوبة ×2 · 💪 مكافأة الكلمات الصعبة · 🔁 مكافأة المراجعة · 🎓 +25 لإتقان كلمة', 'لا يحتوي الملف على XP (تم تصديره بإصدار قديم): لن يتغير رصيد XP الحالي.', 'XP: الإجمالي', 'XP: يومي (يُعاد ضبطه كل يوم)', 'الإجمالي: {n} XP', 'اليوم: {n} XP']);
+  var SHOW_OPTIONS = {
+    ru: 'Показывать блок предложенных слов', pl: 'Pokaż blok proponowanych słów', de: 'Block mit Wortvorschlägen anzeigen',
+    es: 'Mostrar bloque de palabras sugeridas', fr: 'Afficher le bloc de mots proposés', it: 'Mostra blocco di parole suggerite',
+    pt: 'Mostrar bloco de palavras sugeridas', tr: 'Önerilen kelimeler bölümünü göster', cs: 'Zobrazit blok navrhovaných slov',
+    nl: 'Blok met voorgestelde woorden tonen', ro: 'Afișează blocul de cuvinte sugerate', sv: 'Visa block med föreslagna ord',
+    bg: 'Показване на блока с предложени думи', hu: 'Javasolt szavak blokkjának megjelenítése', id: 'Tampilkan blok kata yang disarankan',
+    vi: 'Hiển thị khối từ gợi ý', zh: '显示推荐单词区块', ja: '候補の単語ブロックを表示', ko: '추천 단어 블록 표시',
+    ar: 'إظهار كتلة الكلمات المقترحة', hi: 'सुझाए गए शब्दों का ब्लॉक दिखाएँ'
+  };
+  Object.keys(SHOW_OPTIONS).forEach(function(c) { EXTRA[c] = EXTRA[c] || {}; EXTRA[c].showOptions = SHOW_OPTIONS[c]; });
   Object.keys(EXTRA).forEach(function(c) {
     Object.keys(EXTRA[c]).forEach(function(k) { if (i18n[c]) i18n[c][k] = EXTRA[c][k]; });
   });
@@ -1093,6 +1110,7 @@
     $('lblAutoWord').textContent = t.autoWord;
     $('lblAutoExamples').textContent = t.autoExamples;
     $('lblShowExamples').textContent = t.showExamples;
+    $('lblShowOptions').textContent = t.showOptions;
     $('lblSrs').textContent = t.srs;
     $('lblAutoNext').textContent = t.autoNext;
     $('selSource').options[0].text = t.srcFolder;
@@ -1128,6 +1146,8 @@
     $('examplesList').classList.toggle('hidden', examplesHidden);
     $('btnToggleEx').textContent = examplesHidden ? t.showEx : t.hideEx;
     $('chkShowExamples').checked = examplesEnabled;
+    $('chkShowOptions').checked = optionsEnabled;
+    $('optionsGrid').classList.toggle('hidden', !optionsEnabled);
     $('chkSrs').checked = srsEnabled;
     $('chkAutoSpeakExamples').disabled = !examplesEnabled;
     var smart = (mode === 'smart');
@@ -1160,6 +1180,7 @@
         settingsHidden: settingsHidden,
         examplesHidden: examplesHidden,
         examplesEnabled: examplesEnabled,
+        optionsEnabled: optionsEnabled,
         srs: srsEnabled,
         autoNext: $('chkAutoNext').checked,
         source: dictSource,
@@ -1221,6 +1242,7 @@
         if (typeof cfg.settingsHidden === 'boolean') settingsHidden = cfg.settingsHidden;
         if (typeof cfg.examplesHidden === 'boolean') examplesHidden = cfg.examplesHidden;
         if (typeof cfg.examplesEnabled === 'boolean') examplesEnabled = cfg.examplesEnabled;
+        if (typeof cfg.optionsEnabled === 'boolean') optionsEnabled = cfg.optionsEnabled;
         if (typeof cfg.srs === 'boolean') srsEnabled = cfg.srs;
         if (typeof cfg.autoNext === 'boolean') $('chkAutoNext').checked = cfg.autoNext;
         if (cfg.source === 'folder' || cfg.source === 'saved') dictSource = cfg.source;
@@ -2031,6 +2053,11 @@
     applyVisibility();
     if (currentWord) renderExamples(roundSolved);
   };
+  $('chkShowOptions').onchange = function() {
+    optionsEnabled = $('chkShowOptions').checked;
+    saveState();
+    applyVisibility();
+  };
   $('chkSrs').onchange = function() {
     srsEnabled = $('chkSrs').checked;
     saveState();
@@ -2077,7 +2104,16 @@
       }
     });
   };
-  $('manualInput').oninput = updateOkBtn;
+  // Автоперевірка: щойно в полі введено правильну відповідь — автоматично «натискається» OK
+  function autoCheckManual(e) {
+    updateOkBtn();
+    if (roundSolved || !currentWord || (e && e.isComposing)) return;   // не під час введення через IME (zh/ja/ko)
+    var val = $('manualInput').value.trim().toLowerCase();
+    var correct = ($('selDirection').value === 'to_en') ? currentWord.en : currentWord[$('selTargetLang').value];
+    if (val && correct && val === correct.trim().toLowerCase()) $('btnCheckManual').click();
+  }
+  $('manualInput').oninput = autoCheckManual;
+  $('manualInput').addEventListener('compositionend', autoCheckManual);
   $('chkAutoSpeakWord').onchange = saveState;
   $('chkAutoSpeakExamples').onchange = saveState;
 
