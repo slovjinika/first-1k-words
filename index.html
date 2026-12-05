@@ -677,7 +677,7 @@
     tr: ['Kelime Antrenörü','🔊 Ses testi','Çeviri ➔ EN','EN ➔ Çeviri','Kelimeyi otomatik seslendir','Doğru cevaptan sonra tüm örnekleri otomatik seslendir','Cihazdan sözlük dosyasını (.json) seçin','📂 JSON dosyası seç','Öğrenilen','Döngüde','Mod: Akıllı','Mod: Manuel','🧠 Oto: döngüde {size} kelime · en az {base} tekrar · doğruluk {acc}','Tekrar: {n}','Döngüde: {n} kelime','🙈 Gizle','👁 Göster','Doğru: {c} | Yanlış: {w}','Sıfırla','Tekrar: {n} / {max}','🔊 Seslendir','🐢 Yavaş','Örnekler:','🔊 Hepsini oku','Veya cevabı yazın...','Sonraki kelime ➔','Tebrikler! Tüm kelimeler öğrenildi!','Tüm ilerleme sıfırlansın mı?','Dil: {name}','Hız: {n}x']
   };
   var UI_NAMES = { uk:'Українська', en:'English', ru:'Русский', pl:'Polski', de:'Deutsch', es:'Español', fr:'Français', it:'Italiano', pt:'Português', tr:'Türkçe' };
-  var LANG_NAMES = { ua:'Українська', uk:'Українська', ru:'Русский', en:'English', pl:'Polski', de:'Deutsch', es:'Español', fr:'Français', it:'Italiano', pt:'Português', tr:'Türkçe', cs:'Čeština', nl:'Nederlands', ro:'Română', sv:'Svenska', bg:'Български', ka:'ქართული', ar:'العربية', zh:'中文', ja:'日本語', ko:'한국어', hi:'हिन्दी' };
+  var LANG_NAMES = { ua:'Українська', uk:'Українська', ru:'Русский', en:'English', pl:'Polski', de:'Deutsch', es:'Español', fr:'Français', it:'Italiano', pt:'Português', tr:'Türkçe', cs:'Čeština', nl:'Nederlands', ro:'Română', sv:'Svenska', bg:'Български', hu:'Magyar', id:'Bahasa Indonesia', vi:'Tiếng Việt', ka:'ქართული', ar:'العربية', zh:'中文', ja:'日本語', ko:'한국어', hi:'हिन्दी' };
 
   var PACKS2 = {
     cs: ['Trenér slovíček','🔊 Test zvuku','Překlad ➔ EN','EN ➔ Překlad','Automaticky přečíst slovo','Automaticky přečíst všechny příklady po správné odpovědi','Vyberte slovníkový soubor (.json) ze zařízení','📂 Vybrat soubor JSON','Naučeno','V oběhu','Režim: Inteligentní','Režim: Ruční','🧠 Auto: v oběhu {size} slov · opakování od {base} · úspěšnost {acc}','Opakování: {n}','V oběhu: {n} slov','🙈 Skrýt','👁 Zobrazit','Správně: {c} | Chyb: {w}','Obnovit','Opakování: {n} / {max}','🔊 Přečíst slovo','🐢 Pomalu','Příklady:','🔊 Přečíst vše','Nebo napište odpověď...','Další slovo ➔','Gratulujeme! Všechna slova jsou naučená!','Obnovit veškerý postup?','Jazyk: {name}','Rychlost: {n}x'],
@@ -694,7 +694,7 @@
     ar: ['مدرب الكلمات','🔊 اختبار الصوت','الترجمة ➔ EN','EN ➔ الترجمة','نطق الكلمة تلقائيًا','نطق جميع الأمثلة تلقائيًا بعد الإجابة الصحيحة','اختر ملف القاموس (.json) من الجهاز','📂 اختيار ملف JSON','تم حفظها','قيد التدريب','الوضع: ذكي','الوضع: يدوي','🧠 تلقائي: {size} كلمة قيد التدريب · من {base} تكرارات · الدقة {acc}','التكرارات: {n}','قيد التدريب: {n} كلمة','🙈 إخفاء','👁 إظهار','صحيح: {c} | خطأ: {w}','إعادة ضبط','التكرارات: {n} / {max}','🔊 نطق الكلمة','🐢 ببطء','أمثلة:','🔊 نطق الكل','أو اكتب إجابتك...','الكلمة التالية ➔','تهانينا! تم حفظ جميع الكلمات!','إعادة ضبط كل التقدم؟','اللغة: {name}','السرعة: {n}x']
   };
   Object.keys(PACKS2).forEach(function(k) { PACKS[k] = PACKS2[k]; });
-  var UI_NAMES2 = { cs:'Čeština', nl:'Nederlands', ro:'Română', sv:'Svenska', bg:'Български', hu:'Magyar', id:'Indonesia', vi:'Tiếng Việt', zh:'中文', ja:'日本語', ko:'한국어', ar:'العربية' };
+  var UI_NAMES2 = { cs:'Čeština', nl:'Nederlands', ro:'Română', sv:'Svenska', bg:'Български', hu:'Magyar', id:'Bahasa Indonesia', vi:'Tiếng Việt', zh:'中文', ja:'日本語', ko:'한국어', ar:'العربية' };
   Object.keys(UI_NAMES2).forEach(function(k) { UI_NAMES[k] = UI_NAMES2[k]; });
   PACKS.hi = ['शब्द प्रशिक्षक','🔊 ध्वनि जाँच','अनुवाद ➔ EN','EN ➔ अनुवाद','शब्द अपने-आप बोलें','सही उत्तर के बाद सभी उदाहरण अपने-आप बोलें','डिवाइस से शब्दकोश फ़ाइल (.json) चुनें','📂 JSON फ़ाइल चुनें','याद किए','चक्र में','मोड: स्मार्ट','मोड: मैनुअल','🧠 ऑटो: चक्र में {size} शब्द · {base} से दोहराव · सटीकता {acc}','दोहराव: {n}','चक्र में: {n} शब्द','🙈 छिपाएँ','👁 दिखाएँ','सही: {c} | गलत: {w}','रीसेट','दोहराव: {n} / {max}','🔊 शब्द बोलें','🐢 धीरे','उदाहरण:','🔊 सभी बोलें','या उत्तर लिखें...','अगला शब्द ➔','बधाई हो! सभी शब्द याद हो गए!','सारी प्रगति रीसेट करें?','भाषा: {name}','गति: {n}x'];
   UI_NAMES.hi = 'हिन्दी';
@@ -729,6 +729,63 @@
   Object.keys(NEW_STRINGS).forEach(function(key) {
     Object.keys(NEW_STRINGS[key]).forEach(function(code) { if (i18n[code]) i18n[code][key] = NEW_STRINGS[key][code]; });
   });
+  // Доповнення рядків за мовами: EXTRA[код][ключ]. Відсутнє береться з англійської.
+  var EXTRA = {
+    id: {
+      srs: 'Pengulangan berjarak (ulangi kata yang sudah dikuasai)',
+      autoNext: 'Lanjut otomatis setelah menjawab',
+      srcFolder: 'Kamus: folder (vocabulary)',
+      srcSaved: 'Kamus: file saya (tersimpan)',
+      folderMissing: 'File kamus tidak ditemukan di folder',
+      review: '🔁 Ulangan',
+      exportBtn: '📤 Ekspor kemajuan',
+      importBtn: '📥 Impor kemajuan',
+      importOk: 'Kemajuan berhasil diimpor',
+      importErr: 'Impor gagal: bukan file lrn yang valid',
+      importConfirm: 'Ganti kemajuan saat ini dengan file yang diimpor?',
+      ttsAuto: 'TTS: Otomatis (browser + online)',
+      level: 'Level {n}',
+      xpHelp: 'XP: +10 untuk jawaban benar di percobaan pertama · 🔥 rentetan menaikkan pengali hingga ×2 · ⌨️ jawaban diketik ×2 · 💪 bonus kata sulit · 🔁 bonus ulangan · 🎓 +25 untuk kata yang dikuasai',
+      xpModeTotal: 'XP: keseluruhan',
+      xpModeDaily: 'XP: harian (reset setiap hari)',
+      xpSubTotal: 'Total: {n} XP',
+      xpSubToday: 'Hari ini: {n} XP',
+      importNoXp: 'File ini tidak berisi XP (diekspor versi lama): XP Anda saat ini tidak berubah.'
+    }
+  };
+  var XG = {
+    A: ['srs','autoNext','srcFolder','srcSaved','folderMissing','review','exportBtn','importBtn','importOk','importErr','importConfirm'],
+    B: ['ttsAuto','xpHelp','importNoXp'],
+    C: ['xpModeTotal','xpModeDaily','xpSubTotal','xpSubToday']
+  };
+  function addExtra(code, groups, vals) {
+    var keys = [];
+    groups.split('').forEach(function(g) { keys = keys.concat(XG[g]); });
+    EXTRA[code] = EXTRA[code] || {};
+    keys.forEach(function(k, i) { EXTRA[code][k] = vals[i]; });
+  }
+  addExtra('pl', 'B', ['TTS: Auto (przeglądarka + online)', 'XP: +10 za poprawną odpowiedź za pierwszym razem · 🔥 seria zwiększa mnożnik do ×2 · ⌨️ odpowiedź wpisana ×2 · 💪 bonus za trudne słowa · 🔁 bonus za powtórkę · 🎓 +25 za opanowanie słowa', 'Plik nie zawiera XP (eksport starszą wersją): obecne XP nie zmieni się.']);
+  addExtra('de', 'B', ['TTS: Auto (Browser + online)', 'XP: +10 für eine richtige Antwort beim ersten Versuch · 🔥 Serie erhöht den Multiplikator bis ×2 · ⌨️ getippte Antwort ×2 · 💪 Bonus für schwere Wörter · 🔁 Wiederholungsbonus · 🎓 +25 für ein gelerntes Wort', 'Die Datei enthält keine XP (mit älterer Version exportiert): deine aktuellen XP bleiben unverändert.']);
+  addExtra('es', 'B', ['TTS: Auto (navegador + en línea)', 'XP: +10 por acertar al primer intento · 🔥 la racha sube el multiplicador hasta ×2 · ⌨️ respuesta escrita ×2 · 💪 bonus por palabras difíciles · 🔁 bonus de repaso · 🎓 +25 por aprender una palabra', 'El archivo no tiene XP (exportado con una versión anterior): tus XP actuales no cambiarán.']);
+  addExtra('fr', 'B', ['TTS : Auto (navigateur + en ligne)', 'XP : +10 pour une bonne réponse du premier coup · 🔥 la série augmente le multiplicateur jusqu’à ×2 · ⌨️ réponse saisie ×2 · 💪 bonus mots difficiles · 🔁 bonus de révision · 🎓 +25 pour un mot appris', 'Le fichier ne contient pas d’XP (exporté par une ancienne version) : vos XP actuels ne changeront pas.']);
+  addExtra('hi', 'BC', ['TTS: ऑटो (ब्राउज़र + ऑनलाइन)', 'XP: पहली कोशिश में सही उत्तर पर +10 · 🔥 लगातार सही उत्तर गुणक को ×2 तक बढ़ाते हैं · ⌨️ टाइप किया उत्तर ×2 · 💪 कठिन शब्दों का बोनस · 🔁 दोहराव बोनस · 🎓 शब्द याद होने पर +25', 'फ़ाइल में XP नहीं है (पुराने संस्करण से निर्यात): आपके मौजूदा XP नहीं बदलेंगे।', 'XP: कुल', 'XP: दैनिक (हर दिन रीसेट)', 'कुल: {n} XP', 'आज: {n} XP']);
+  addExtra('it', 'AB', ['Ripetizione dilazionata (ripassa le parole imparate)', 'Avanzamento automatico dopo la risposta', 'Dizionario: cartella (vocabulary)', 'Dizionario: il mio file (salvato)', 'File del dizionario non trovato nella cartella', '🔁 Ripasso', '📤 Esporta progressi', '📥 Importa progressi', 'Progressi importati', 'Importazione non riuscita: non è un file lrn valido', 'Sostituire i progressi attuali con il file importato?', 'TTS: Auto (browser + online)', 'XP: +10 per una risposta corretta al primo tentativo · 🔥 la serie aumenta il moltiplicatore fino a ×2 · ⌨️ risposta digitata ×2 · 💪 bonus parole difficili · 🔁 bonus ripasso · 🎓 +25 per una parola imparata', 'Il file non contiene XP (esportato da una versione precedente): i tuoi XP attuali non cambieranno.']);
+  addExtra('pt', 'AB', ['Repetição espaçada (revisar palavras aprendidas)', 'Avanço automático após responder', 'Dicionário: pasta (vocabulary)', 'Dicionário: meu arquivo (salvo)', 'Arquivo do dicionário não encontrado na pasta', '🔁 Revisão', '📤 Exportar progresso', '📥 Importar progresso', 'Progresso importado', 'Falha na importação: não é um arquivo lrn válido', 'Substituir o progresso atual pelo arquivo importado?', 'TTS: Auto (navegador + online)', 'XP: +10 por acertar de primeira · 🔥 a sequência aumenta o multiplicador até ×2 · ⌨️ resposta digitada ×2 · 💪 bônus por palavras difíceis · 🔁 bônus de revisão · 🎓 +25 por palavra aprendida', 'O arquivo não tem XP (exportado por versão antiga): seu XP atual não mudará.']);
+  addExtra('tr', 'AB', ['Aralıklı tekrar (öğrenilen kelimeleri tekrar et)', 'Cevaptan sonra otomatik ilerle', 'Sözlük: klasör (vocabulary)', 'Sözlük: dosyam (kayıtlı)', 'Sözlük dosyası klasörde bulunamadı', '🔁 Tekrar', '📤 İlerlemeyi dışa aktar', '📥 İlerlemeyi içe aktar', 'İlerleme içe aktarıldı', 'İçe aktarma başarısız: geçerli bir lrn dosyası değil', 'Mevcut ilerleme içe aktarılan dosyayla değiştirilsin mi?', 'TTS: Otomatik (tarayıcı + çevrimiçi)', 'XP: ilk denemede doğru cevap için +10 · 🔥 seri çarpanı ×2’ye kadar yükseltir · ⌨️ yazılan cevap ×2 · 💪 zor kelime bonusu · 🔁 tekrar bonusu · 🎓 öğrenilen kelime için +25', 'Dosyada XP yok (eski sürümle dışa aktarılmış): mevcut XP’niz değişmeyecek.']);
+  addExtra('cs', 'ABC', ['Rozložené opakování (opakovat naučená slova)', 'Automaticky pokračovat po odpovědi', 'Slovník: složka (vocabulary)', 'Slovník: můj soubor (uložený)', 'Soubor slovníku ve složce nenalezen', '🔁 Opakování', '📤 Exportovat postup', '📥 Importovat postup', 'Postup importován', 'Import selhal: neplatný soubor lrn', 'Nahradit aktuální postup importovaným souborem?', 'TTS: Auto (prohlížeč + online)', 'XP: +10 za správnou odpověď na první pokus · 🔥 série zvyšuje násobitel až na ×2 · ⌨️ napsaná odpověď ×2 · 💪 bonus za těžká slova · 🔁 bonus za opakování · 🎓 +25 za naučené slovo', 'Soubor neobsahuje XP (exportován starší verzí): vaše aktuální XP se nezmění.', 'XP: celkové', 'XP: denní (každý den se vynuluje)', 'Celkem: {n} XP', 'Dnes: {n} XP']);
+  addExtra('nl', 'ABC', ['Gespreid herhalen (geleerde woorden herhalen)', 'Automatisch doorgaan na antwoord', 'Woordenboek: map (vocabulary)', 'Woordenboek: mijn bestand (opgeslagen)', 'Woordenboekbestand niet gevonden in de map', '🔁 Herhaling', '📤 Voortgang exporteren', '📥 Voortgang importeren', 'Voortgang geïmporteerd', 'Importeren mislukt: geen geldig lrn-bestand', 'Huidige voortgang vervangen door het geïmporteerde bestand?', 'TTS: Auto (browser + online)', 'XP: +10 voor een goed antwoord bij de eerste poging · 🔥 reeks verhoogt de vermenigvuldiger tot ×2 · ⌨️ getypt antwoord ×2 · 💪 bonus voor moeilijke woorden · 🔁 herhalingsbonus · 🎓 +25 voor een geleerd woord', 'Het bestand bevat geen XP (geëxporteerd met een oudere versie): je huidige XP blijft ongewijzigd.', 'XP: totaal', 'XP: dagelijks (reset elke dag)', 'Totaal: {n} XP', 'Vandaag: {n} XP']);
+  addExtra('ro', 'ABC', ['Repetare eșalonată (repetă cuvintele învățate)', 'Avansare automată după răspuns', 'Dicționar: folder (vocabulary)', 'Dicționar: fișierul meu (salvat)', 'Fișierul dicționarului nu a fost găsit în folder', '🔁 Recapitulare', '📤 Exportă progresul', '📥 Importă progresul', 'Progres importat', 'Import eșuat: nu este un fișier lrn valid', 'Înlocuiești progresul actual cu fișierul importat?', 'TTS: Auto (browser + online)', 'XP: +10 pentru un răspuns corect din prima · 🔥 seria crește multiplicatorul până la ×2 · ⌨️ răspuns scris ×2 · 💪 bonus pentru cuvinte grele · 🔁 bonus de recapitulare · 🎓 +25 pentru un cuvânt învățat', 'Fișierul nu conține XP (exportat cu o versiune veche): XP-ul tău actual nu se schimbă.', 'XP: total', 'XP: zilnic (resetare în fiecare zi)', 'Total: {n} XP', 'Azi: {n} XP']);
+  addExtra('sv', 'ABC', ['Fördelad repetition (repetera inlärda ord)', 'Gå vidare automatiskt efter svar', 'Ordlista: mapp (vocabulary)', 'Ordlista: min fil (sparad)', 'Ordlistefilen hittades inte i mappen', '🔁 Repetition', '📤 Exportera framsteg', '📥 Importera framsteg', 'Framsteg importerade', 'Importen misslyckades: inte en giltig lrn-fil', 'Ersätta nuvarande framsteg med den importerade filen?', 'TTS: Auto (webbläsare + online)', 'XP: +10 för rätt svar på första försöket · 🔥 serie höjer multiplikatorn upp till ×2 · ⌨️ skrivet svar ×2 · 💪 bonus för svåra ord · 🔁 repetitionsbonus · 🎓 +25 för ett inlärt ord', 'Filen saknar XP (exporterad med en äldre version): dina nuvarande XP ändras inte.', 'XP: totalt', 'XP: dagligt (nollställs varje dag)', 'Totalt: {n} XP', 'Idag: {n} XP']);
+  addExtra('bg', 'ABC', ['Интервално повторение (повтаряне на научените думи)', 'Автоматичен преход след отговор', 'Речник: папка (vocabulary)', 'Речник: моят файл (запазен)', 'Файлът с речника не е намерен в папката', '🔁 Преговор', '📤 Експорт на напредъка', '📥 Импорт на напредъка', 'Напредъкът е импортиран', 'Неуспешен импорт: невалиден lrn файл', 'Да се замени ли текущият напредък с импортирания файл?', 'TTS: Авто (браузър + онлайн)', 'XP: +10 за верен отговор от първия опит · 🔥 серията повишава множителя до ×2 · ⌨️ написан отговор ×2 · 💪 бонус за трудни думи · 🔁 бонус за преговор · 🎓 +25 за научена дума', 'Файлът няма XP (експортиран от по-стара версия): текущите ви XP няма да се променят.', 'XP: общо', 'XP: дневни (нулират се всеки ден)', 'Общо: {n} XP', 'Днес: {n} XP']);
+  addExtra('hu', 'ABC', ['Térközi ismétlés (a megtanult szavak ismétlése)', 'Automatikus továbblépés válasz után', 'Szótár: mappa (vocabulary)', 'Szótár: saját fájl (mentett)', 'A szótárfájl nem található a mappában', '🔁 Ismétlés', '📤 Haladás exportálása', '📥 Haladás importálása', 'Haladás importálva', 'Az importálás sikertelen: nem érvényes lrn-fájl', 'Lecseréled a jelenlegi haladást az importált fájlra?', 'TTS: Auto (böngésző + online)', 'XP: +10 helyes válaszért elsőre · 🔥 a sorozat ×2-ig növeli a szorzót · ⌨️ begépelt válasz ×2 · 💪 bónusz nehéz szavakért · 🔁 ismétlési bónusz · 🎓 +25 megtanult szóért', 'A fájl nem tartalmaz XP-t (régebbi verzióval exportálva): a jelenlegi XP nem változik.', 'XP: összesített', 'XP: napi (minden nap nullázódik)', 'Összesen: {n} XP', 'Ma: {n} XP']);
+  addExtra('vi', 'ABC', ['Lặp lại ngắt quãng (ôn lại các từ đã thuộc)', 'Tự động chuyển tiếp sau khi trả lời', 'Từ điển: thư mục (vocabulary)', 'Từ điển: tệp của tôi (đã lưu)', 'Không tìm thấy tệp từ điển trong thư mục', '🔁 Ôn tập', '📤 Xuất tiến độ', '📥 Nhập tiến độ', 'Đã nhập tiến độ', 'Nhập thất bại: không phải tệp lrn hợp lệ', 'Thay tiến độ hiện tại bằng tệp đã nhập?', 'TTS: Tự động (trình duyệt + trực tuyến)', 'XP: +10 khi trả lời đúng ngay lần đầu · 🔥 chuỗi đúng tăng hệ số lên tối đa ×2 · ⌨️ tự gõ đáp án ×2 · 💪 thưởng từ khó · 🔁 thưởng ôn tập · 🎓 +25 khi thuộc một từ', 'Tệp không có XP (xuất từ phiên bản cũ): XP hiện tại của bạn sẽ không thay đổi.', 'XP: tổng', 'XP: theo ngày (đặt lại mỗi ngày)', 'Tổng: {n} XP', 'Hôm nay: {n} XP']);
+  addExtra('zh', 'ABC', ['间隔重复（复习已掌握的单词）', '答题后自动进入下一题', '词典：文件夹 (vocabulary)', '词典：我的文件（已保存）', '文件夹中未找到词典文件', '🔁 复习', '📤 导出进度', '📥 导入进度', '进度已导入', '导入失败：不是有效的 lrn 文件', '用导入的文件替换当前进度？', 'TTS：自动（浏览器 + 在线）', 'XP：首次答对 +10 · 🔥 连续答对最高提升至 ×2 · ⌨️ 手动输入答案 ×2 · 💪 难词奖励 · 🔁 复习奖励 · 🎓 掌握单词 +25', '文件中没有 XP（由旧版本导出）：当前 XP 不会改变。', 'XP：总计', 'XP：每日（每天重置）', '总计：{n} XP', '今天：{n} XP']);
+  addExtra('ja', 'ABC', ['間隔反復（習得した単語を復習）', '回答後に自動で次へ', '辞書：フォルダ (vocabulary)', '辞書：マイファイル（保存済み）', 'フォルダに辞書ファイルが見つかりません', '🔁 復習', '📤 進捗をエクスポート', '📥 進捗をインポート', '進捗をインポートしました', 'インポート失敗：有効な lrn ファイルではありません', '現在の進捗をインポートしたファイルで置き換えますか？', 'TTS：自動（ブラウザ＋オンライン）', 'XP：一発正解で +10 · 🔥 連続正解で倍率が最大 ×2 · ⌨️ 手入力 ×2 · 💪 難単語ボーナス · 🔁 復習ボーナス · 🎓 単語習得で +25', 'ファイルに XP がありません（旧バージョンで出力）：現在の XP は変わりません。', 'XP：累計', 'XP：日別（毎日リセット）', '累計：{n} XP', '今日：{n} XP']);
+  addExtra('ko', 'ABC', ['간격 반복 (외운 단어 복습)', '답 후 자동으로 다음으로', '사전: 폴더 (vocabulary)', '사전: 내 파일 (저장됨)', '폴더에서 사전 파일을 찾을 수 없습니다', '🔁 복습', '📤 진행 상황 내보내기', '📥 진행 상황 가져오기', '진행 상황을 가져왔습니다', '가져오기 실패: 올바른 lrn 파일이 아닙니다', '현재 진행 상황을 가져온 파일로 바꿀까요?', 'TTS: 자동 (브라우저 + 온라인)', 'XP: 첫 시도 정답 +10 · 🔥 연속 정답 시 배수 최대 ×2 · ⌨️ 직접 입력 ×2 · 💪 어려운 단어 보너스 · 🔁 복습 보너스 · 🎓 단어 암기 시 +25', '파일에 XP가 없습니다(이전 버전에서 내보냄): 현재 XP는 바뀌지 않습니다.', 'XP: 전체', 'XP: 일일 (매일 초기화)', '전체: {n} XP', '오늘: {n} XP']);
+  addExtra('ar', 'ABC', ['التكرار المتباعد (مراجعة الكلمات المحفوظة)', 'الانتقال التلقائي بعد الإجابة', 'القاموس: مجلد (vocabulary)', 'القاموس: ملفي (محفوظ)', 'لم يتم العثور على ملف القاموس في المجلد', '🔁 مراجعة', '📤 تصدير التقدم', '📥 استيراد التقدم', 'تم استيراد التقدم', 'فشل الاستيراد: ملف lrn غير صالح', 'استبدال التقدم الحالي بالملف المستورد؟', 'TTS: تلقائي (المتصفح + عبر الإنترنت)', 'XP: +10 للإجابة الصحيحة من المحاولة الأولى · 🔥 السلسلة ترفع المضاعف حتى ×2 · ⌨️ الإجابة المكتوبة ×2 · 💪 مكافأة الكلمات الصعبة · 🔁 مكافأة المراجعة · 🎓 +25 لإتقان كلمة', 'لا يحتوي الملف على XP (تم تصديره بإصدار قديم): لن يتغير رصيد XP الحالي.', 'XP: الإجمالي', 'XP: يومي (يُعاد ضبطه كل يوم)', 'الإجمالي: {n} XP', 'اليوم: {n} XP']);
+  Object.keys(EXTRA).forEach(function(c) {
+    Object.keys(EXTRA[c]).forEach(function(k) { if (i18n[c]) i18n[c][k] = EXTRA[c][k]; });
+  });
   Object.keys(i18n).forEach(function(code) {
     Object.keys(i18n.en).forEach(function(k) { if (!(k in i18n[code])) i18n[code][k] = i18n.en[k]; });
   });
@@ -744,15 +801,32 @@
     return LANG_NAMES[c] || c.toUpperCase();
   }
 
-  function detectLang() {
+  var LANG_ALIAS = { 'in': 'id', nb: 'no', nn: 'no' };   // старі/альтернативні коди системної мови
+  function systemLangs() {
     var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    return list.map(function(x) { return String(x).toLowerCase(); });
+  }
+  function detectLang() {
+    var list = systemLangs();
     for (var i = 0; i < list.length; i++) {
-      var l = String(list[i]).toLowerCase();
+      var l = list[i];
       if (i18n[l]) return l;
       l = l.split('-')[0];
+      l = LANG_ALIAS[l] || l;
       if (i18n[l]) return l;
     }
     return 'en';
+  }
+  // Мова словника за замовчуванням: перша мова системи, яка є у словнику (uk -> ua)
+  function systemTarget() {
+    var list = systemLangs();
+    for (var i = 0; i < list.length; i++) {
+      var l = list[i].split('-')[0];
+      l = LANG_ALIAS[l] || l;
+      if (l === 'uk') l = 'ua';
+      if (dictLangs.indexOf(l) >= 0) return l;
+    }
+    return null;
   }
 
   function buildUiLangSelect() {
@@ -770,7 +844,7 @@
   function rebuildTargetOptions() {
     var sel = $('selTargetLang');
     var cur = (dictLangs.indexOf(savedTarget) >= 0) ? savedTarget
-            : (dictLangs.indexOf(sel.value) >= 0 ? sel.value : dictLangs[0]);
+            : (dictLangs.indexOf(sel.value) >= 0 ? sel.value : (systemTarget() || dictLangs[0]));
     sel.innerHTML = '';
     dictLangs.forEach(function(c) {
       var o = document.createElement('option');
