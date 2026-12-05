@@ -1,3 +1,4 @@
+![First 1K Words](img/logo-first1kwords.svg)
 
 # First 1K Words
 
