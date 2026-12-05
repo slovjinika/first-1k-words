@@ -1,5 +1,3 @@
-![First 1K Words](img/logo-first1kwords.svg)
-
 # First 1K Words
 
 A lightweight, open-source vocabulary trainer in a single HTML file—with no build step, dependencies, accounts, or tracking. Load a word list, and the app will quiz you with multiple-choice and typed answers, read words and example sentences aloud, schedule spaced reviews, reward progress with XP and levels, and adapt its difficulty to your performance.
