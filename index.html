@@ -528,6 +528,8 @@
   var IO_KEYS = ['wt_dict_v13', 'wt_progress_v13', 'wt_active_v13', 'wt_smart_v14', 'wt_totals_v13', 'wt_settings_v13', 'wt_srs_v20', 'wt_xp_v21'];
   var examplesEnabled = true;   // false = блок прикладів повністю вимкнено
   var savedTarget = null;
+  var uiManual = false;       // мову інтерфейсу вибрав користувач (інакше — мова системи)
+  var targetManual = false;   // мову словника вибрав користувач (інакше — мова системи)
   var dictLangs = ['ua', 'ru'];
   var mode = 'smart';     // 'smart' (інтелектуальний) | 'manual'
   var misses = {};        // en -> у скількох раундах була помилка
@@ -843,8 +845,8 @@
 
   function rebuildTargetOptions() {
     var sel = $('selTargetLang');
-    var cur = (dictLangs.indexOf(savedTarget) >= 0) ? savedTarget
-            : (dictLangs.indexOf(sel.value) >= 0 ? sel.value : (systemTarget() || dictLangs[0]));
+    var cur = (targetManual && dictLangs.indexOf(savedTarget) >= 0) ? savedTarget
+            : (systemTarget() || (dictLangs.indexOf(sel.value) >= 0 ? sel.value : dictLangs[0]));
     sel.innerHTML = '';
     dictLangs.forEach(function(c) {
       var o = document.createElement('option');
@@ -1163,6 +1165,8 @@
         source: dictSource,
         vocabFile: selectedVocabPath,
         uiLang: uiLang,
+        uiManual: uiManual,
+        targetManual: targetManual,
         xpView: xpView
       }));
     } catch (e) {}
@@ -1204,7 +1208,8 @@
       if (s) {
         var cfg = JSON.parse(s);
         if (cfg.dir) $('selDirection').value = cfg.dir;
-        if (cfg.target) savedTarget = cfg.target;
+        targetManual = !!cfg.targetManual;
+        if (targetManual && cfg.target) savedTarget = cfg.target;
         if (cfg.tts) $('selTtsEngine').value = cfg.tts;
         if (!$('selTtsEngine').value) $('selTtsEngine').value = 'auto';
         if (cfg.rate) $('selRate').value = cfg.rate;
@@ -1220,7 +1225,8 @@
         if (typeof cfg.autoNext === 'boolean') $('chkAutoNext').checked = cfg.autoNext;
         if (cfg.source === 'folder' || cfg.source === 'saved') dictSource = cfg.source;
         if (typeof cfg.vocabFile === 'string' && cfg.vocabFile) selectedVocabPath = cfg.vocabFile;
-        if (cfg.uiLang && i18n[cfg.uiLang]) uiLang = cfg.uiLang;
+        uiManual = !!cfg.uiManual;
+        if (uiManual && cfg.uiLang && i18n[cfg.uiLang]) uiLang = cfg.uiLang;
         if (cfg.xpView === 'total' || cfg.xpView === 'daily') xpView = cfg.xpView;
       }
     } catch (e) {}
@@ -1232,7 +1238,11 @@
   }
 
   var NOT_LANG = { en:1, ex:1, id:1, no:1, pos:1, tag:1, ipa:1, note:1, example:1, examples:1, sentence:1, sentences:1 };
-  function isLangKey(k) { return !NOT_LANG[k] && /^[a-z]{2,3}(-[a-z0-9]{2,4})?$/i.test(k); }
+  // 'id' — це і індонезійська, і можливий номер запису: вважаємо мовою, лише якщо значення — текст, а не число
+  function isLangKey(k, v) {
+    if (k === 'id') return typeof v === 'string' && /[^\d\s.\-_]/.test(v);
+    return !NOT_LANG[k] && /^[a-z]{2,3}(-[a-z0-9]{2,4})?$/i.test(k);
+  }
 
   function normalizeItem(item) {
     if (!item || typeof item.en !== 'string' || item.en.trim() === '') return null;
@@ -1249,7 +1259,7 @@
     });
     o.example = parts.join(' / ');
     Object.keys(item).forEach(function(k) {
-      if (isLangKey(k) && typeof item[k] === 'string') o[k] = item[k].trim();
+      if (isLangKey(k, item[k]) && typeof item[k] === 'string') o[k] = item[k].trim();
     });
     return o;
   }
@@ -1409,7 +1419,7 @@
     var seenL = {}, langs = [];
     list.forEach(function(w) {
       Object.keys(w).forEach(function(k) {
-        if (isLangKey(k) && w[k] && !seenL[k]) { seenL[k] = 1; langs.push(k); }
+        if (isLangKey(k, w[k]) && w[k] && !seenL[k]) { seenL[k] = 1; langs.push(k); }
       });
     });
     dictLangs = langs.length ? langs : ['ua', 'ru'];
@@ -1972,12 +1982,13 @@
 
   $('selUiLang').onchange = function() {
     uiLang = $('selUiLang').value;
+    uiManual = true;
     saveState();
     applyUiLanguage();
   };
 
   $('selDirection').onchange = function() { saveState(); if (words.length) nextRound(); };
-  $('selTargetLang').onchange = function() { savedTarget = $('selTargetLang').value; saveState(); updateStats(); if (words.length) nextRound(); };
+  $('selTargetLang').onchange = function() { savedTarget = $('selTargetLang').value; targetManual = true; saveState(); updateStats(); if (words.length) nextRound(); };
   $('selTtsEngine').onchange = saveState;
   $('selRate').onchange = saveState;
   $('selMode').onchange = function() {
