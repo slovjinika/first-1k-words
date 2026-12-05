@@ -1792,6 +1792,7 @@
     updateOkBtn();
     $('manualInput').disabled = false;
     $('btnCheckManual').disabled = false;
+    $('btnCheckManual').classList.remove('hidden');
 
     var targetLang = $('selTargetLang').value;
     var dir = $('selDirection').value;
@@ -1902,6 +1903,7 @@
 
       $('manualInput').disabled = true;
       $('btnCheckManual').disabled = true;
+      if (!btnEl) $('btnCheckManual').classList.add('hidden');   // відповідь введено вручну й вона правильна — ховаємо OK
       $('btnNextWord').classList.remove('hidden');
 
       renderExamples(true);
