@@ -264,6 +264,10 @@
     border-radius: 12px;
     cursor: pointer;
     margin-top: 4px;
+    position: sticky;             /* завжди видно внизу екрана, не треба прокручувати */
+    bottom: 8px;
+    z-index: 5;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.22);
   }
   .status-line {
     font-size: 12px;
@@ -376,7 +380,6 @@
     <strong id="appTitle">First 1K Words</strong>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
       <button class="btn-sm" id="btnSettings" title="Налаштування">⚙️</button>
-      <button class="btn-sm" id="btnTestAudio">🔊 Тест звуку</button>
       <select id="selUiLang" class="btn-sm" style="width:auto" title="Language"></select>
       <button class="btn-sm" id="btnChangeFile" title="Завантажити інший JSON">📂 JSON</button>
     </div>
@@ -416,6 +419,7 @@
       <option value="google_uk">TTS: Google (UK)</option>
       <option value="youdao">TTS: Youdao (US)</option>
     </select>
+    <button class="btn-sm" id="btnTestAudio" style="grid-column: 1 / -1;">🔊 Тест звуку</button>
     <select id="selRate">
       <option value="1">Швидкість: 1.0x</option>
       <option value="0.85">Швидкість: 0.85x</option>
@@ -1823,6 +1827,7 @@
     $('manualInput').disabled = false;
     $('btnCheckManual').disabled = false;
     $('btnCheckManual').classList.remove('hidden');
+    $('manualInput').parentNode.classList.remove('hidden');
 
     var targetLang = $('selTargetLang').value;
     var dir = $('selDirection').value;
@@ -1934,6 +1939,7 @@
       $('manualInput').disabled = true;
       $('btnCheckManual').disabled = true;
       if (!btnEl) $('btnCheckManual').classList.add('hidden');   // відповідь введено вручну й вона правильна — ховаємо OK
+      else if (isMobileView()) $('manualInput').parentNode.classList.add('hidden');   // на телефоні порожнє поле не потрібне — кнопка «Наступне» займає його місце
       $('btnNextWord').classList.remove('hidden');
 
       renderExamples(true);
