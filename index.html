@@ -465,6 +465,10 @@
       <span id="lblShowOptions">Show suggested words block</span>
     </label>
     <label>
+      <input type="checkbox" id="chkShowRating" checked>
+      <span id="lblShowRating">Show rating (XP)</span>
+    </label>
+    <label>
       <input type="checkbox" id="chkSrs" checked>
       <span id="lblSrs">Spaced repetition</span>
     </label>
@@ -476,6 +480,9 @@
   <div class="io-row">
     <button class="btn-sm" id="btnExport">📤 Export progress</button>
     <button class="btn-sm" id="btnImport">📥 Import progress</button>
+  </div>
+  <div class="io-row">
+    <button class="btn-sm" id="btnResetProgress" style="color:#b91c1c; border-color:#fca5a5;">🗑️ Повністю видалити дані</button>
   </div>
   <input type="file" id="progressInput" accept=".json,application/json" class="hidden">
   </div>
@@ -491,7 +498,6 @@
     <div class="stats-bar">
       <span id="statLearned">Вивчено: 0 / 0</span>
       <span id="statScore">Правильно: 0 | Помилок: 0</span>
-      <span id="btnResetProgress" style="text-decoration:underline; cursor:pointer;">Скинути</span>
     </div>
 
     <div class="xp-box" id="xpBox">
@@ -561,6 +567,7 @@
   var skipSave = false;         // блокує збереження під час імпорту
   var SRS_DAYS = [1, 3, 7, 14, 30, 60, 120];   // інтервали повторення, днів
   var IO_KEYS = ['wt_dict_v13', 'wt_progress_v13', 'wt_active_v13', 'wt_smart_v14', 'wt_totals_v13', 'wt_settings_v13', 'wt_srs_v20', 'wt_xp_v21'];
+  var ratingEnabled = true;     // false = блок рейтингу (рівень/XP) прихований
   var optionsEnabled = true;    // false = блок запропонованих слів (кнопки з варіантами) прихований
   var examplesEnabled = true;   // false = блок прикладів повністю вимкнено
   var savedTarget = null;
@@ -609,6 +616,7 @@
       inCircle: 'У колі',
       showExamples: 'Показувати блок прикладів',
       showOptions: 'Показувати блок запропонованих слів',
+      showRating: 'Показувати рейтинг (XP)',
       srs: 'Інтервальне повторення (повторювати вивчені слова)',
       autoNext: 'Автоперехід після відповіді',
       srcFolder: 'Словник: папка (vocabulary)',
@@ -631,7 +639,7 @@
       hideEx: '🙈 Сховати',
       showEx: '👁 Показати',
       score: 'Правильно: {c} | Помилок: {w}',
-      reset: 'Скинути',
+      reset: '🗑️ Повністю видалити дані',
       repeats: 'Повторень: {n} / {max}',
       speakWord: '🔊 Озвучити слово',
       speakSlow: '🐢 Повільно',
@@ -640,7 +648,7 @@
       placeholder: 'Або введіть відповідь...',
       nextWord: 'Наступне слово ➔',
       allDone: 'Вітаємо! Усі слова вивчено!',
-      resetConfirm: 'Скинути весь прогрес повторень?',
+      resetConfirm: 'Повністю видалити весь прогрес, XP і повторення? Це неможливо скасувати.',
       level: 'Рівень {n}',
       xpHelp: 'XP: +10 за правильну відповідь з першої спроби · 🔥 серія підвищує множник до ×2 · ⌨️ відповідь вручну ×2 · 💪 бонус за складні слова · 🔁 бонус за повторення · 🎓 +25 за вивчене слово',
       xpModeTotal: 'XP: загальний',
@@ -662,6 +670,7 @@
       inCircle: 'In rotation',
       showExamples: 'Show examples block',
       showOptions: 'Show suggested words block',
+      showRating: 'Show rating (XP)',
       srs: 'Spaced repetition (review learned words)',
       autoNext: 'Auto-advance after answer',
       srcFolder: 'Dictionary: folder (vocabulary)',
@@ -684,7 +693,7 @@
       hideEx: '🙈 Hide',
       showEx: '👁 Show',
       score: 'Correct: {c} | Wrong: {w}',
-      reset: 'Reset',
+      reset: '🗑️ Delete all data permanently',
       repeats: 'Repeats: {n} / {max}',
       speakWord: '🔊 Pronounce',
       speakSlow: '🐢 Slow',
@@ -693,7 +702,7 @@
       placeholder: 'Or type your answer...',
       nextWord: 'Next word ➔',
       allDone: 'Congratulations! All words mastered!',
-      resetConfirm: 'Reset all repetition progress?',
+      resetConfirm: 'Permanently delete all progress, XP and repetitions? This cannot be undone.',
       level: 'Level {n}',
       xpHelp: 'XP: +10 for a correct first try · 🔥 streak raises the multiplier up to ×2 · ⌨️ typed answer ×2 · 💪 hard-word bonus · 🔁 review bonus · 🎓 +25 for mastering a word',
       xpModeTotal: 'XP: overall',
@@ -833,6 +842,35 @@
     ar: 'إظهار كتلة الكلمات المقترحة', hi: 'सुझाए गए शब्दों का ब्लॉक दिखाएँ'
   };
   Object.keys(SHOW_OPTIONS).forEach(function(c) { EXTRA[c] = EXTRA[c] || {}; EXTRA[c].showOptions = SHOW_OPTIONS[c]; });
+  var RESET_RATING = {
+    ru: ['Полностью удалить данные', 'Полностью удалить весь прогресс, XP и повторения? Это нельзя отменить.', 'Показывать рейтинг (XP)'],
+    pl: ['Całkowicie usuń dane', 'Całkowicie usunąć cały postęp, XP i powtórki? Tej operacji nie można cofnąć.', 'Pokaż ranking (XP)'],
+    de: ['Daten vollständig löschen', 'Gesamten Fortschritt, XP und Wiederholungen vollständig löschen? Das lässt sich nicht rückgängig machen.', 'Rang anzeigen (XP)'],
+    es: ['Eliminar todos los datos', '¿Eliminar por completo el progreso, los XP y los repasos? No se puede deshacer.', 'Mostrar puntuación (XP)'],
+    fr: ['Supprimer complètement les données', 'Supprimer définitivement toute la progression, les XP et les révisions ? Cette action est irréversible.', 'Afficher le classement (XP)'],
+    it: ['Elimina completamente i dati', 'Eliminare definitivamente tutti i progressi, gli XP e i ripassi? L’azione non può essere annullata.', 'Mostra punteggio (XP)'],
+    pt: ['Excluir todos os dados', 'Excluir definitivamente todo o progresso, XP e revisões? Esta ação não pode ser desfeita.', 'Mostrar pontuação (XP)'],
+    tr: ['Verileri tamamen sil', 'Tüm ilerleme, XP ve tekrarlar kalıcı olarak silinsin mi? Bu işlem geri alınamaz.', 'Puanı göster (XP)'],
+    cs: ['Úplně smazat data', 'Trvale smazat veškerý postup, XP i opakování? Tuto akci nelze vrátit zpět.', 'Zobrazit hodnocení (XP)'],
+    nl: ['Alle gegevens volledig verwijderen', 'Alle voortgang, XP en herhalingen definitief verwijderen? Dit kan niet ongedaan worden gemaakt.', 'Score tonen (XP)'],
+    ro: ['Șterge complet datele', 'Ștergi definitiv tot progresul, XP-ul și recapitulările? Acțiunea nu poate fi anulată.', 'Afișează scorul (XP)'],
+    sv: ['Radera all data helt', 'Radera alla framsteg, XP och repetitioner permanent? Det går inte att ångra.', 'Visa poäng (XP)'],
+    bg: ['Изтриване на всички данни', 'Да се изтрият ли завинаги целият напредък, XP и преговорите? Действието е необратимо.', 'Показване на рейтинг (XP)'],
+    hu: ['Adatok teljes törlése', 'Véglegesen törlöd az összes haladást, XP-t és ismétlést? Ez nem vonható vissza.', 'Pontszám megjelenítése (XP)'],
+    id: ['Hapus semua data sepenuhnya', 'Hapus permanen semua kemajuan, XP, dan ulangan? Tindakan ini tidak dapat dibatalkan.', 'Tampilkan peringkat (XP)'],
+    vi: ['Xóa hoàn toàn dữ liệu', 'Xóa vĩnh viễn toàn bộ tiến độ, XP và lần ôn tập? Không thể hoàn tác.', 'Hiển thị xếp hạng (XP)'],
+    zh: ['彻底删除数据', '确定彻底删除所有进度、XP 和复习记录吗？此操作无法撤销。', '显示等级 (XP)'],
+    ja: ['データを完全に削除', '進捗・XP・復習の記録をすべて完全に削除しますか？この操作は元に戻せません。', 'ランク（XP）を表示'],
+    ko: ['데이터 완전 삭제', '모든 진행 상황, XP, 복습 기록을 완전히 삭제할까요? 되돌릴 수 없습니다.', '등급(XP) 표시'],
+    ar: ['حذف البيانات نهائيًا', 'هل تريد حذف كل التقدم وXP والمراجعات نهائيًا؟ لا يمكن التراجع عن ذلك.', 'إظهار التصنيف (XP)'],
+    hi: ['डेटा पूरी तरह हटाएँ', 'सारी प्रगति, XP और दोहराव हमेशा के लिए हटाएँ? इसे वापस नहीं किया जा सकता।', 'रेटिंग (XP) दिखाएँ']
+  };
+  Object.keys(RESET_RATING).forEach(function(c) {
+    EXTRA[c] = EXTRA[c] || {};
+    EXTRA[c].reset = '🗑️ ' + RESET_RATING[c][0];
+    EXTRA[c].resetConfirm = RESET_RATING[c][1];
+    EXTRA[c].showRating = RESET_RATING[c][2];
+  });
   Object.keys(EXTRA).forEach(function(c) {
     Object.keys(EXTRA[c]).forEach(function(k) { if (i18n[c]) i18n[c][k] = EXTRA[c][k]; });
   });
@@ -1142,6 +1180,7 @@
     $('lblAutoExamples').textContent = t.autoExamples;
     $('lblShowExamples').textContent = t.showExamples;
     $('lblShowOptions').textContent = t.showOptions;
+    $('lblShowRating').textContent = t.showRating;
     $('lblSrs').textContent = t.srs;
     $('lblAutoNext').textContent = t.autoNext;
     $('selSource').options[0].text = t.srcFolder;
@@ -1179,6 +1218,8 @@
     $('chkShowExamples').checked = examplesEnabled;
     $('chkShowOptions').checked = optionsEnabled;
     $('optionsGrid').classList.toggle('hidden', !optionsEnabled);
+    $('chkShowRating').checked = ratingEnabled;
+    $('xpBox').classList.toggle('hidden', !ratingEnabled);
     $('chkSrs').checked = srsEnabled;
     $('chkAutoSpeakExamples').disabled = !examplesEnabled;
     var smart = (mode === 'smart');
@@ -1213,6 +1254,7 @@
         examplesHidden: examplesHidden,
         examplesEnabled: examplesEnabled,
         optionsEnabled: optionsEnabled,
+        ratingEnabled: ratingEnabled,
         srs: srsEnabled,
         autoNext: $('chkAutoNext').checked,
         source: dictSource,
@@ -1277,6 +1319,7 @@
         if (typeof cfg.examplesHidden === 'boolean') examplesHidden = cfg.examplesHidden;
         if (typeof cfg.examplesEnabled === 'boolean') examplesEnabled = cfg.examplesEnabled;
         if (typeof cfg.optionsEnabled === 'boolean') optionsEnabled = cfg.optionsEnabled;
+        if (typeof cfg.ratingEnabled === 'boolean') ratingEnabled = cfg.ratingEnabled;
         if (typeof cfg.srs === 'boolean') srsEnabled = cfg.srs;
         if (typeof cfg.autoNext === 'boolean') $('chkAutoNext').checked = cfg.autoNext;
         if (cfg.source === 'folder' || cfg.source === 'saved') dictSource = cfg.source;
@@ -2092,6 +2135,11 @@
     applyVisibility();
     if (currentWord) renderExamples(roundSolved);
   };
+  $('chkShowRating').onchange = function() {
+    ratingEnabled = $('chkShowRating').checked;
+    saveState();
+    applyVisibility();
+  };
   $('chkShowOptions').onchange = function() {
     optionsEnabled = $('chkShowOptions').checked;
     saveState();
@@ -2211,7 +2259,7 @@
       bestStreak = 0;
       saveState();
       updateStats();
-      nextRound();
+      if (!$('gameSection').classList.contains('hidden')) nextRound();
     }
   };
 
