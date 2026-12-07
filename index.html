@@ -1,18 +1,5 @@
 <!DOCTYPE html>
-<!--
-  lrn · open source / відкритий застосунок.
-
-  ФОРМАТ СЛОВНИКА (.json) / DICTIONARY FORMAT
-  Масив об'єктів. "en" обов'язкове; будь-які інші ключі-мови (ua, ru, de, es, pl, fr, ...)
-  автоматично з'являться у списку мов. Приклади речень — через " / ".
-  [ {"en":"apple","ua":"яблуко","de":"Apfel","example":"I eat an apple. / She likes apples."} ]
-
-  ЯК ДОДАТИ МОВУ ІНТЕРФЕЙСУ / HOW TO ADD A UI LANGUAGE
-  1) У скрипті знайдіть KEYS та PACKS: допишіть рядок  код: [ ...значення в порядку KEYS... ]
-  2) Додайте назву мови в UI_NAMES. Відсутні рядки автоматично беруться з англійської.
-  3) Назву мови для словника додайте в LANG_NAMES.
--->
-<html lang="en">
+<html lang="uk">
 <head>
 <meta charset="UTF-8">
 <script>
@@ -27,8 +14,83 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>First 1K Words</title>
+<title>First 1K Words — вивчай 1000 англійських слів онлайн</title>
+<meta name="description" content="Безкоштовний онлайн-тренажер перших 1000 англійських слів: тести, інтервальне повторення, озвучення, приклади речень, переклад 22 мовами.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://slovjinika.github.io/first-1k-words/">
+<meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#21222c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="First 1K Words">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:title" content="First 1K Words — вивчай 1000 англійських слів онлайн">
+<meta property="og:description" content="Безкоштовний онлайн-тренажер перших 1000 англійських слів: тести, інтервальне повторення, озвучення, приклади речень, переклад 22 мовами.">
+<meta property="og:url" content="https://slovjinika.github.io/first-1k-words/">
+<meta property="og:image" content="https://slovjinika.github.io/first-1k-words/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="First 1K Words — тренажер 1000 англійських слів">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="First 1K Words — вивчай 1000 англійських слів онлайн">
+<meta name="twitter:description" content="Безкоштовний онлайн-тренажер перших 1000 англійських слів: тести, інтервальне повторення, озвучення, приклади речень, переклад 22 мовами.">
+<meta name="twitter:image" content="https://slovjinika.github.io/first-1k-words/og-image.png">
+<!-- Google Search Console: вставте сюди <meta name="google-site-verification" content="ВАШ_КОД"> -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "First 1K Words",
+  "url": "https://slovjinika.github.io/first-1k-words/",
+  "description": "Безкоштовний онлайн-тренажер перших 1000 англійських слів: тести, інтервальне повторення, озвучення, приклади речень, переклад 22 мовами.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "inLanguage": [
+    "uk",
+    "ru",
+    "pl",
+    "de",
+    "es",
+    "fr",
+    "it",
+    "pt",
+    "tr",
+    "cs",
+    "nl",
+    "sv",
+    "ro",
+    "bg",
+    "hu",
+    "id",
+    "vi",
+    "zh",
+    "ja",
+    "ko",
+    "ar",
+    "hi",
+    "en"
+  ],
+  "image": "https://slovjinika.github.io/first-1k-words/og-image.png",
+  "featureList": [
+    "1000 найуживаніших англійських слів",
+    "Переклад 22 мовами",
+    "Інтервальне повторення",
+    "Озвучення слів і прикладів",
+    "Система XP та рівнів",
+    "Світла, Monokai і Dracula теми"
+  ]
+}
+</script>
 <style>
+  h1#appTitle { font-size: inherit; font-weight: 700; margin: 0; }
   :root {
     --bg: #f4f6f9;
     --card: #ffffff;
@@ -365,7 +427,7 @@
     .top-bar { margin-bottom: 6px; padding-bottom: 6px; flex-wrap: nowrap; }
     .top-bar > div { flex-wrap: nowrap !important; gap: 4px !important; }
     .btn-sm { padding: 6px 8px; font-size: 13px; white-space: nowrap; }
-    #appTitle { display: none; }
+    #appTitle { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .top-bar { justify-content: center; }
     #selUiLang { max-width: 104px; }
     .stats-bar { margin-bottom: 6px; padding: 4px 10px; font-size: 11.5px; }
@@ -440,10 +502,11 @@
 </style>
 </head>
 <body>
+<noscript><p style="padding:16px;font-family:sans-serif">First 1K Words — онлайн-тренажер перших 1000 англійських слів з перекладом 22 мовами. Для роботи потрібен увімкнений JavaScript.</p></noscript>
 
 <div class="app">
   <div class="top-bar">
-    <strong id="appTitle">First 1K Words</strong>
+    <h1 id="appTitle">First 1K Words</h1>
     <div style="display:flex; gap:6px; flex-wrap:wrap;">
       <button class="btn-sm" id="btnSettings" title="Налаштування">⚙️</button>
       <select id="selUiLang" class="btn-sm" style="width:auto" title="Language"></select>
@@ -1533,7 +1596,7 @@
       throw new Error('empty index');
     }).catch(function() {
       // 2. Спробувати GitHub Contents API для репозиторію slovjinika/lrn
-      var apiUrl = 'https://api.github.com/repos/slovjinika/lrn/contents/vocabulary';
+      var apiUrl = 'https://api.github.com/first-1k-wordss/slovjinika/lrn/contents/vocabulary';
       fetch(apiUrl, { cache: 'no-cache' }).then(function(r) {
         if (!r.ok) throw new Error('gh api');
         return r.json();
