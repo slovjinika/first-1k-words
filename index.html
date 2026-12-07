@@ -78,7 +78,7 @@
     "hi",
     "en"
   ],
-  "image": "https://slovjinika.github.io/first-1k-words/og-image.png",
+  "image": "https://slovjinika.github.io/first-1k-words/img/og-image.jpg",
   "featureList": [
     "1000 найуживаніших англійських слів",
     "Переклад 22 мовами",
@@ -1595,8 +1595,8 @@
       }
       throw new Error('empty index');
     }).catch(function() {
-      // 2. Спробувати GitHub Contents API для репозиторію slovjinika/lrn
-      var apiUrl = 'https://api.github.com/first-1k-wordss/slovjinika/lrn/contents/vocabulary';
+      // 2. Спробувати GitHub Contents API для репозиторію slovjinika/first-1k-words
+      var apiUrl = 'https://api.github.com/repos/slovjinika/first-1k-words/contents/vocabulary';
       fetch(apiUrl, { cache: 'no-cache' }).then(function(r) {
         if (!r.ok) throw new Error('gh api');
         return r.json();
